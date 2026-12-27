@@ -60,3 +60,8 @@ initial=experiment('proposal(1,.1)')
 assert initial==dict(prediction=2,error=-8,loss=64,gradient=-32,change=3.2,next=4.2)
 for rate,w in zip([.001,.1,.2,.25,.3],experiment('[.001,.1,.2,.25,.3].map(r=>Array.from({length:10}).reduce(w=>proposal(w,r).next,1))')):
     assert abs(w-(5-4*(1-8*rate)**10))<1e-8
+for case in lesson_result('[-5,0,2].flatMap(x=>sizes.map((_,i)=>slope([x,i])))'):
+    scope={}
+    exec('\n'.join(case['lines'][:-1]),scope)
+    assert abs(scope['estimate']-scope['exact']-scope['dx'])<1e-9
+    assert scope['exact']==float(case['frames'][-1]['printed'])

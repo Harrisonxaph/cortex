@@ -154,3 +154,43 @@ lessons.push({
  hint:'Put the addition inside parentheses, then divide by two.',
  check:s=>s.replace(/ /g,'')==='loss=(a**2+b**2)/2'?'':'Square each error separately and check the order of operations.'
 })
+
+function calculation(rows){
+ let memory=''
+ const lines=rows.map(r=>r[0])
+ const frames=rows.map(([code,value,why],line)=>{
+  const before=memory
+  const printed=code.startsWith('print(')
+  if(!printed)memory+=(memory?', ':'')+code.split(' = ')[0]+' = '+fmt(value)+' ('+(Number.isInteger(value)&&!code.includes('/')&&!(code.startsWith('dy ')&&rows[2][1]!==1)?'int':'float')+')'
+  return {line,why,before,after:memory,printed:printed?fmt(value):''}
+ })
+ return {lines,frames}
+}
+const sizes=[1,0.5,0.1,0.01,0.001]
+function slope([x,index]){
+ const h=sizes[index],y=x*x,change=(x+h)**2-y
+ return calculation([
+  ['x = '+x,x,'Choose a horizontal position. Negative positions lie left of zero.'],
+  ['y = x ** 2',y,'Square x to get the height at this point.'],
+  ['dx = '+h,h,'Choose a small positive step. dx is a name for the change in x. Zero would cause division by zero.'],
+  ['dy = (x + dx) ** 2 - y',change,'Calculate the new height, then subtract the original height. This is the rise.'],
+  ['estimate = dy / dx',change/h,'Divide rise by horizontal change to find the slope between two points.'],
+  ['exact = 2 * x',2*x,'Expand the square. The change is 2 × x × dx + dx². Divide by dx to get 2 × x + dx. As dx approaches zero, the slope approaches 2 × x. This limit is the derivative.'],
+  ['print(exact)',2*x,'Print the exact local slope. A tangent is the straight line through the point with this slope.']
+ ])
+}
+lessons.push({
+ title:'007 · Gradient explorer',names:['Position x','Step dx'],min:[-6,0],values:[2,0],choices:{1:sizes.map(String)},build:slope,
+ story:'A test track has height y = x². How steep is it at 2? Move from 2 to 3. Height rises from 4 to 9. Divide the rise 5 by the run 1 to get an average slope of 5. Try shorter steps before reading the exact rule. When height depends on several inputs, vary only one and hold the others fixed to measure a partial derivative.',
+ diagram([x,index]){
+  const h=sizes[index],point=(u,v)=>(180+22*u)+','+(128-2.4*v)
+  const points=Array.from({length:141},(_,i)=>point(i/10-7,(i/10-7)**2))
+  const line=m=>[-7,7].map(u=>point(u,x*x+m*(u-x))).join(' ')
+  return `<path stroke="#9caac5" d="M10 128H350M180 0V150"/><g fill="none" stroke-width="2"><polyline stroke="#66eee4" points="${points.join(' ')}"/><polyline stroke="#ffc56b" points="${line(2*x)}"/><polyline stroke="#c19aff" stroke-dasharray="5 4" points="${line(2*x+h)}"/></g>`+[x,x+h].map(u=>`<circle fill="white" cx="${180+22*u}" cy="${128-2.4*u*u}" r="4"/>`).join('')
+ },
+ reading:([x,i])=>'Position ('+x+', '+x*x+') · dx '+sizes[i]+' · dy '+fmt((x+sizes[i])**2-x*x)+' · Dashed estimate '+fmt(2*x+sizes[i])+' · Solid tangent slope '+2*x+'. In the rover loss the squared quantity is the error. Its slope is twice the error. Changing weight by one changes error by two, so multiply that slope by two.',
+ repair:'At x = 2, a learner divides dx by dy. Enter the corrected division for rise over run.',
+ fix:s=>s.replace(/ /g,'')==='dy/dx',reason:'The vertical change belongs on top.',
+ challenge:'A robot pays cost = speed². Write an assignment for the exact slope using speed and store it in slope.',
+ hint:'Double the input, without squaring it.',check:s=>/^slope=(2\*speed|speed\*2)$/.test(s.replace(/ /g,''))?'':'Use slope on the left and multiply speed by two.'
+})
