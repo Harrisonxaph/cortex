@@ -1,6 +1,6 @@
 # Required merge order
 
-No actual PR numbers or URLs. Rows through 18 exist locally. M0–M1 local implementation tested at e3d021b690e3e3e8c5d087e635339e7da39474e1. Device and accessibility review outstanding. See RESUME for gaps. Other rows unstarted and unverified.
+No actual PR numbers or URLs. Rows through 19 exist locally. M0–M1 local implementation tested at e3d021b690e3e3e8c5d087e635339e7da39474e1. Device and accessibility review outstanding. See RESUME for gaps. Other rows unstarted and unverified.
 
 1. M0–M1 cortex/m01-foundation → main
 2. M2 cortex/m02-multiple-inputs → cortex/m01-foundation
@@ -39,3 +39,4 @@ M15 local implementation ea114fb03e13bebb6d897c7ffbc00eca684d39b7 · Compare opt
 M16 local implementation fb9a58d956268c6704d28c6f99c7c73120c41858 · Compare five generalisation experiments with restored validation checkpoints. Python and Chromium checks passed. Visual review via emulation. Physical and assistive technology review outstanding. No GitHub PR.
 M17 local implementation b0d912ff211eaf797d6f049137b10ce34ea7aeb5 · Test sixteen fault and repair pairs with local diagnosis notes. Python and Chromium checks passed. Visual review via emulation. Physical and assistive technology review outstanding. No GitHub PR.
 M18 local implementation 5caa8a2c23eb62292c20209cc523a798a4dba13d · Count parameters and compare five controlled architecture variants. Python and Chromium checks passed. Visual review via emulation. Physical and assistive technology review outstanding. No GitHub PR.
+M19 local implementation 925ff63f1bb61e26680071a407e6fd51d8f23b62 · Extend scalar differentiation into a trainable educational network. Python and Chromium checks passed. Visual review via emulation. Physical and assistive technology review outstanding. No GitHub PR.

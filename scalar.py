@@ -35,3 +35,36 @@ class Value:
         for node in reversed(ordered):
             for parent, slope in node.parents:
                 parent.grad += node.grad * slope
+
+    def __add__(self, other):
+        return self.add(as_value(other))
+
+    __radd__ = __add__
+
+    def __mul__(self, other):
+        return self.multiply(as_value(other))
+
+    __rmul__ = __mul__
+
+    def __neg__(self):
+        return self * -1
+
+    def __sub__(self, other):
+        return self + (-as_value(other))
+
+    def __truediv__(self, other):
+        other = as_value(other)
+        inverse = Value(1 / other.data, ((other, -1 / other.data**2),))
+        return self * inverse
+
+    def tanh(self):
+        import math
+        result = math.tanh(self.data)
+        return Value(result, ((self, 1 - result * result),))
+
+    def __repr__(self):
+        return f'Value({self.data:.6g})'
+
+
+def as_value(number):
+    return number if isinstance(number, Value) else Value(number)

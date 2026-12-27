@@ -262,4 +262,27 @@ lesson('018 · Architecture laboratory',runtime,
 for run in records[-1]['runs']:
     mem=run['frames'][-1]['memory']
     assert int(mem['count'])==int(mem['products'])+int(mem['width'])*int(mem['depth'])+2
+def miniature(width,rate):
+    return [
+        ('from miniature import Network, mse','Import our own small framework. No PyTorch or NumPy is required for this model.'),
+        (f'model = Network([2, {width}, 1])','Create two inputs, a hidden tanh layer and one linear output. A fixed seed makes starting weights reproducible.'),
+        ('inputs = [2, -1]\ntargets = [1]','One pair of telemetry readings has one desired output. This only demonstrates fitting one example.'),
+        ('before = model.forward(inputs)','Pass the list through every layer in turn.'),
+        ('loss = mse(before, targets)','Subtract the target, square the difference and average. The result still holds graph links.'),
+        ('loss.backward()','Walk the graph in reverse and accumulate all contributions.'),
+        ('gradients = [p.grad for p in model.parameters()]','The expression inside brackets visits each parameter and collects one gradient per item.'),
+        (f'model.step({rate})','Subtract rate times gradient from each parameter. Discard the old graph for the next prediction.'),
+        ('after = mse(model.forward(inputs), targets)','Run the new weights and measure again.'),
+        ('print(len(gradients), loss.data, after.data)','Compare parameter count and before/after errors. Large steps can overshoot.')]
+lesson('019 · Framework workshop','Local Python scalar engine',
+       'Build a miniature laboratory framework. Two inputs, three hidden units and one output require 3 × (2 + 1) + 1 × (3 + 1) = 13 parameters. This educational engine uses scalar objects and recursive graph traversal. It lacks production tensor kernels, accelerators and protection against stale graphs.',
+       [['Operators first','Python translates a + b into a call to a.__add__(b) for these objects. This is operator overloading. __mul__ handles multiplication. __radd__ lets a number on the left use the object’s addition. as_value wraps constants to give them graph nodes.'],
+        ['Follow the source','zip pairs inputs with weights. Each Neuron returns one sum. Each Layer gathers several sums and optionally applies tanh. Network chains layers. A comprehension with two for clauses gathers parameters in layer order. The -= operation subtracts and stores.'],
+        ['Local derivatives','Negation multiplies by −1. Division uses an inverse with slope −1 divided by the squared denominator. Avoid zero. The tanh slope is one minus the square of its output.'],
+        ['scalar.py',Path('scalar.py').read_text()],['miniature.py',Path('miniature.py').read_text()]],
+       [('Three units',miniature(3,.05)),('Two units',miniature(2,.05)),('Large update',miniature(3,2.))],
+       'From a blank file, implement one neuron and a gradient update. Then train a 2 → 2 → 1 network. Diagnose a missing bias parameter by counting gradients.',
+       'Every neuron contributes one bias in addition to all incoming weights.',
+       'Expect 2 × 3 + 3 = 9 gradients. Include self.bias in parameters().')
+assert records[-1]['runs'][0]['frames'][-1]['output'].startswith('13 ')
 Path('recordings.js').write_text('const recordings = '+json.dumps(records,ensure_ascii=False)+'\n')

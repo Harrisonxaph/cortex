@@ -21,3 +21,19 @@ for name,method,options in [('GD','SGD',{}),('Momentum','SGD',{'momentum':0.9}),
         opt.step()
         assert abs(expected-w.item())<1e-8
 print('50 optimiser comparisons passed')
+from miniature import Network, mse
+model=Network([2,3,1])
+for step in range(5):
+    params=model.parameters()
+    t=torch.tensor([p.data for p in params],requires_grad=True)
+    hidden=(t[:9].reshape(3,3)@torch.tensor([2.,-1.,1.])).tanh()
+    output=hidden@t[9:12]+t[12]
+    objective=(output-1)**2
+    objective.backward()
+    loss=mse(model.forward([2,-1]),[1])
+    loss.backward()
+    assert abs(loss.data-objective.item())<1e-9
+    np.testing.assert_allclose([p.grad for p in params],t.grad.numpy(),rtol=1e-7,atol=1e-9)
+    model.step(.05)
+    assert all(p.grad==0 for p in params)
+print('65 miniature gradients passed')
