@@ -106,3 +106,9 @@ with sync_playwright() as p:
     assert '4.0 2.0' in page.inner_text('#printed')
     page.evaluate('scrollTo(0,0)')
     page.screenshot(path='/tmp/auto.png')
+    page.select_option('#menu','9')
+    for _ in range(7):
+        page.click('#advance')
+    assert '3.5' in page.inner_text('#printed'),page.inner_text('#printed')
+    page.locator('#program').scroll_into_view_if_needed()
+    page.screenshot(path='/tmp/sample.png')
