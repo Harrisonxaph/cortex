@@ -26,3 +26,5 @@ M20 integrates deterministic synthetic datasets, cancellable worker training, re
 Recorded workshop generation produced byte-identical results on two runs in the same environment after fixing the seed and replacing function addresses with readable names. Integrated implementation 0aa7b39ff211119af2be152bcaf91dfb4e8e6bc2.
 
 Integrated follow-up 60e0a9afc23f5e3cda83343179f432222ad198b1 adds optional offline CPython, seven function exercises with first-failure feedback, recorded training line events, builder traversal, zoom, parameter updates, accessible skip links and review notes. Both browsers and the expanded axe-core audit passed. The private GitHub creation retry failed due to integration permissions. Human acceptance remains pending.
+
+Publication follow-up — Harrisonxaph/cortex is accessible. All 20 draft pull requests are open against their immediate predecessors. Review from 01 through 20. The published stack uses one snapshot commit per milestone on the existing GitHub baseline. Implementation files match the local checkpoints, with the repository MIT license preserved. The final documentation update follows the listed implementation commit.

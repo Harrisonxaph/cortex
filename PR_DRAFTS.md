@@ -1,6 +1,6 @@
-# Local PR descriptions
+# Pull request descriptions
 
-These are preparation notes only. Actual PR IDs and URLs are unavailable. Each child depends on the immediately previous logical position. All are drafts until the release checks in FINAL_REPORT.md are complete.
+See STACK.md for verified GitHub links.
 
 ## 01/20 · M0–M1 · Foundation
 
