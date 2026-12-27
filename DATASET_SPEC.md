@@ -1,3 +1,5 @@
-# Dataset Spec
+# Data contract
 
-Use seeded synthetic examples with unique row ID, numeric feature vector, target vector and immutable split. Fit transformations on train only. Tune on validation and reserve test for final evaluation. Progress from multiplication to lines, curves, XOR, points, circles, sensors, football and spacecraft. Check licences before digits.
+The qualification worker generates 96 rows with unique integer id, two real features x = [a,b] in [−1,1) and scalar target y. Seed 42 drives an unsigned 32-bit recurrence s ← 1664525s + 1013904223 modulo 2³². Divide by 2³¹ and subtract one for each feature. Consume all features before drawing the weights. Train on IDs 0–63, validate on 64–79 and test on 80–95. No normalisation or fitted preprocessing crosses splits. No third-party data is downloaded.
+
+Targets include 2a, a + 2b, a², differing signs, positive a + b, radius below 0.65, combined sensor thresholds, fictional football shot quality and simulated acceleration. These are synthetic exercises. The circles task separates an interior from an exterior. No digit images are bundled. The standalone PyTorch examples use smaller separate fixtures. The solver cannot see held-out errors when choosing updates. A final evaluation records the dataset ID locally. Browser resets can remove the restriction, so this is a learning convention rather than an exam security guarantee.

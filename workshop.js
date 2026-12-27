@@ -4,7 +4,7 @@ function workshop(lesson){
  <pre id="program"></pre>
  <button id="prev">Back</button> <button id="advance">Next</button> <button id="auto">Play</button> <button id="rewind">Restart</button>
  <select id="delay" aria-label="Seconds per step"><option value="3000">3 s</option><option value="1500">1.5 s</option><option value="750">0.75 s</option></select>
- <aside id="explain" aria-live="polite"></aside></article>
+ <aside id="explain" aria-live="polite"></aside><details id="inside"><summary>Inspect recorded lines and updates</summary><pre id="blockCode"></pre><label>Event<input type="range" id="blockRange" min="0"></label><button id="blockBack">Earlier line</button> <button id="blockNext">Next line</button><p id="blockNote" role="status"></p><pre id="blockValues"></pre></details></article>
  <section><small>VARIABLES AFTER THIS STEP</small><div id="variables"></div>
  <details><summary>Previous variables</summary><pre id="previous"></pre></details>
  <h3>Printed output</h3><pre id="printed"></pre><details><summary>History</summary><ol id="past"></ol></details></section></main>
@@ -21,6 +21,12 @@ function workshop(lesson){
   d.firstChild.textContent=title;d.lastChild.textContent=text;$('prep').append(d)
  }
  const id=menu.value
+ if(id==="11"){
+  const quiz=document.createElement("section")
+  quiz.innerHTML='<h2>Predict the new gradient</h2><p>Start x at 4 with an empty gradient. Backpropagate x squared twice on fresh graphs without clearing x.grad. What is the accumulated value?</p><input type="number" aria-label="Gradient" id="torchGuess"> <button id="torchCheck">Check gradient</button><p id="torchFeedback" aria-live="polite"></p>'
+  studio.append(quiz)
+  $("torchCheck").onclick=()=>record("Torch prediction",$("torchGuess").value,$("torchGuess").valueAsNumber===16,$("torchFeedback"),"Each pass contributes 2 × 4. Add both contributions.")
+ }
  const old=state.work?.[id]
  lesson.runs.forEach((run,i)=>$('example').add(new Option(run.label,i)))
  $('example').selectedIndex=lesson.runs[old?.values[0]]?old.values[0]:0
@@ -38,6 +44,7 @@ function workshop(lesson){
   const frames=lesson.runs[$('example').selectedIndex].frames
   step=Math.max(0,Math.min(step,frames.length-1))
   const frame=frames[step]
+  blockViewer(frame)
   $('program').replaceChildren()
   $('past').replaceChildren()
   frames.forEach((f,i)=>{
@@ -60,7 +67,7 @@ function workshop(lesson){
    $('variables').append(box)
   }
   persist()
-  if(step===frames.length-1)stop()
+  if(step===frames.length-1){track('demo',Number(id));stop()}
  }
  $('prev').onclick=()=>{stop();step--;render()}
  $('advance').onclick=()=>{stop();step++;render()}

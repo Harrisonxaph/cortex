@@ -1,3 +1,5 @@
-# Educational Spec
+# Learning path
 
-Start Here leads to Observatory. Keep Builder, Activation, Learning, Gradient, Tensor, Optimiser, Failure, Framework and Intelligence labs progressive. Provide Python and Mathematics workshops, challenges, progress, library and settings as supporting destinations. Only Observatory is currently implemented.
+Start Here, library, Python and mathematics refreshers and reading settings are grouped below the lesson picker. The first five lessons build from a scalar to paired lists, activations, nested layers and loss. Lessons 006–009 connect manual optimisation to slope, chain rule and objects. 010–014 introduce vectorisation and PyTorch one component at a time. 015–018 cover optimisers, generalisation, fault investigation and architecture. 019 builds a framework. 020 combines the experiments in a final independent challenge. Progress and evidence are available below every lesson.
+
+Aim for 10–20 minutes. Explain the everyday task, work one example by hand, read a short program, predict one change, run it, repair a mistake and transfer the rule. Avoid implying cognition. A learner can inspect a solution without automatically passing. Larger workshop blocks require the accompanying setup and line notes. Recorded training blocks offer individual line events. The optional Python workshop records real function calls and returns. Collect beginner usability evidence with ACCEPTANCE.md.

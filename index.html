@@ -1,9 +1,22 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Cortex · Neuron Observatory</title>
 <style>
 *{box-sizing:border-box}body{background:#090e19;color:#eaf1ff;font:16px/1.55 system-ui;margin:auto;width:min(94%,1100px);padding:20px 0}header,small,b{color:#63ede4}header{letter-spacing:3px;border-bottom:1px solid #263249;padding-bottom:16px}small{letter-spacing:2px}h1{font-size:clamp(27px,4vw,44px);margin:8px 0;letter-spacing:-1px}p{color:#bdcbe0}article,section{background:#10192a;border:1px solid #273450;border-radius:18px;padding:18px;margin:15px 0;min-width:0}main{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}svg{width:100%;background:radial-gradient(#293550 1px,transparent 1px) 0 0/16px 16px;color:#67f6ef;font:bold 19px monospace}label{display:flex;align-items:center;gap:12px}input,button,select,textarea,summary{min-height:44px;font:inherit;color:inherit}input{min-width:0;flex:1;accent-color:#64e3dc}button,input,textarea,select{background:#1b2941;border:1px solid #405477;border-radius:9px;padding:7px;margin:3px 0}summary,button{cursor:pointer}button:hover,button:focus{border-color:cyan}textarea{width:100%;font:16px monospace}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#080e18;padding:12px;border-radius:10px}mark{background:#553c20;color:#ffda86}output{color:#ffcc74}aside{padding:12px;background:#17243a;border-left:3px solid #9477ff} @media(max-width:800px){main{display:block}}
-select{max-width:100%;min-width:0}aside{overflow-wrap:anywhere}</style>
+select{max-width:100%;min-width:0}aside{overflow-wrap:anywhere}textarea{min-width:0}label:has(textarea){display:block}button:disabled{opacity:.6}summary{padding:8px 0}:root{color-scheme:dark}select{appearance:none;background:#1b2941 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='none' stroke='white' stroke-width='2' d='M4 7 L10 13 L16 7'/%3E%3C/svg%3E") no-repeat right 7px center/16px;padding-right:30px}button{color:#eaf1ff}input[type=range]{padding:0}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #ffc56b;outline-offset:2px}h1{line-height:1.2}summary{cursor:pointer}textarea{line-height:1.5}body.large,body.large pre,body.large textarea{font-size:19px}#topics{padding-left:12px}#topics summary{color:#63ede4}details[open]>summary{color:#ffcc74}#guide{border-bottom:1px solid #253450;padding-bottom:6px}a{color:#63ede4}.jump{position:absolute;left:-10000px}.jump:focus{position:static;display:block;padding:12px}
+pre{tab-size:4}button,select{max-width:100%}button{overflow-wrap:anywhere}
+input[type=checkbox]{flex:0 0 26px;margin-right:4px}input[type=range]{width:100%;flex:1 1 80px}
+body{overflow-wrap:anywhere}header{letter-spacing:2px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media(forced-colors:active){mark{outline:2px solid Highlight}svg text{fill:CanvasText}}
+</style>
+<a class="jump" href="#lessonMain">Skip to lesson</a>
+<a class="jump" href="#progress">Skip to progress</a>
 <header>◈ CORTEX <span style="float:right;font-size:12px">ACADEMY / 10</span></header>
-<label>Lesson <select id="menu"><option value="0">001 · First neuron</option></select></label><div id="first">
+<label>Lesson <select id="menu"><option value="0">001 · First neuron</option></select></label><details id="guide"><summary>Start here · Library and settings</summary>
+<div id="topics"></div>
+<label><input type="checkbox" id="large">Larger reading text</label>
+<p>Use browser pinch zoom on touch devices. Return to normal scale with the browser’s zoom controls. Playback only starts on request.</p>
+<a style="color:#63ede4" href="#progress">Go to progress and backups</a></details>
+<details id="practice"></details><div id="lessonMain" tabindex="-1"><div id="first">
 <br><small>001 &nbsp; / &nbsp; NEURON OBSERVATORY</small>
 <h1>Your first artificial neuron</h1>
 <p>A rover travels 5 seconds at 2 metres per second, starting 1 metre ahead. Multiply first for distance (5 × 2 = 10), then add the head start (10 + 1 = 11 metres).</p>
@@ -30,17 +43,21 @@ select{max-width:100%;min-width:0}aside{overflow-wrap:anywhere}</style>
 <section><small>INDEPENDENT PRACTICE</small><p>The local checker reads a small subset of Python. Use whole numbers, names, +, *, unary minus and parentheses. Write one assignment per line, without comments. No code leaves this device.</p>
 <p>Predict the output for input 4, weight −2 and bias 3. A negative weight reverses direction. For example 2 × −1 = −2.</p>
 <input id="guess" type="number" aria-label="Prediction"> <button id="check">Check prediction</button>
-<p id="feedback"></p>
+<p id="feedback" role="status"></p>
 <p>A robot earns 3 points per goal plus 2 starting points. Repair this line for any number of goals. Parentheses force the enclosed addition to happen first.</p>
 <textarea aria-label="Robot repair" id="repair">output = goals * (3 + 2)</textarea>
-<button id="testRepair">Test repair</button><p id="result"></p>
+<button id="testRepair">Test repair</button><p id="result" role="status"></p>
 <p>From scratch, write five lines. Store 6 hours in input_value, 4 units per hour in weight and 7 initial units in bias. Calculate output for a battery and print it. Use the same names and multiplication before addition.</p>
 <textarea rows="6" id="answer" aria-label="Battery program" spellcheck="false"></textarea>
 <button id="testCode">Test program</button> <button id="hint">Hint</button>
-<p id="review"></p>
-</section></div><div id="studio" hidden></div><section>
-<small>LOCAL PROGRESS</small><p id="levels"></p><details><summary>Evidence and level guide</summary>0 unfamiliar · 1 recognition · 2 understanding · 3 prediction · 4 application · 5 diagnosis · 6 independent implementation · 7 transfer. These guided tasks record at most application. A passing check alone cannot establish independence.<pre id="evidence"></pre></details><p id="log"></p>
-<button id="download">Export JSON</button><label>Restore<input type=file id="upload"></label>
+<p id="review" role="status"></p>
+</section></div><div id="studio" hidden></div></div><section>
+<small tabindex="-1" id="progress">LOCAL PROGRESS</small><p id="levels"></p><details><summary>Evidence and level guide</summary>0 unfamiliar · 1 recognition · 2 understanding · 3 prediction · 4 application · 5 diagnosis · 6 independent implementation · 7 transfer. These guided tasks record at most application. A passing check alone cannot establish independence.<pre id="evidence"></pre></details><p id="activity"></p><details><summary>Add learning evidence</summary>
+<label>Subject<select id="category"></select></label>
+<label>Type<select id="kind"></select></label>
+<textarea id="notes" rows="5" aria-label="Work and explanation"></textarea>
+<button id="addEvidence">Save for review</button><p id="noteStatus" aria-live="polite"></p></details><p id="log" role="status"></p>
+<button id="lastReport" hidden>Last experiment report</button> <button id="download">Export JSON</button><label>Restore<input type=file id="upload"></label>
 </section>
-<footer id="offline"></footer>
-<script src="engine.js"></script><script src="lab.js"></script><script src="lessons.js"></script><script src="network.js"></script><script src="training.js"></script><script src="recordings.js"></script><script src="workshop.js"></script><script src="arena.js"></script><script src="diagnostics.js"></script><script src="player.js"></script></html>
+<footer id="offline" role="status"></footer>
+<script src="engine.js"></script><script src="lab.js"></script><script src="lessons.js"></script><script src="network.js"></script><script src="training.js"></script><script src="recordings.js"></script><script src="block.js"></script><script src="workshop.js"></script><script src="arena.js"></script><script src="diagnostics.js"></script><script src="experiment.js"></script><script src="qualify.js"></script><script src="player.js"></script><script src="guide.js"></script><script src="practice.js"></script><script src="review.js"></script></html>

@@ -1,3 +1,7 @@
 # Visualisation Spec
 
 Constant violet stroke indicates order. Amber product and numeric readouts complement labels. Graph maps input −6…6 and output −75…75. Future weighted edges must define sign and magnitude legends and exclude disabled paths.
+
+The builder uses 1 + abs(weight) SVG units of violet stroke for enabled edges. Grey dashed means a disabled path. Geometry indicates topology, including zero products. The numeric inspector is authoritative. The slope graph draws a dashed secant and solid tangent. The arena plots weight vertically against update number and separately shows a two-parameter slice. Its grid brightness is 0.1 + 0.9 / (1 + loss). Qualification charts share one vertical range, with a solid training line and dashed validation line. Text supplies numerical alternatives. Layout and select contrast were reviewed in Linux Chromium and WebKit. Native pinch zoom remains enabled.
+
+Forward mode visits units by increasing layer index. Backward mode visits units in reverse, showing the derivative with respect to each weighted sum. The graph is fully computed before playback. Timed traversal highlights an inspection order and never generates fictitious edge pulses. Disabled paths contribute zero. Numbers and adjacent controls expose the same signals for keyboard and screen-reader access. Zoom in enlarges the SVG inside a scrollable viewport. Reset camera restores the original scale and position. The browser continues to handle native pinch zoom.
