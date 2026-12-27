@@ -32,3 +32,9 @@ for values,trace in zip(cases,lesson_result(f'{json.dumps(cases)}.map(([x,w,b])=
     exec('\n'.join(trace['lines']),{'print':out.append})
     assert out==[trace['frames'][-1]['printed']]==[values[0]*values[1]-3+values[2]]
 print('27 weighted sums passed')
+for t in range(4):
+    for sample in lesson_result(f'[-6,-2,0,3,6].map(x=>activation([x,{t}]))'):
+        out=[]
+        exec('\n'.join(sample['lines']),{'print':out.append})
+        assert abs(out[0]-float(sample['frames'][-1]['printed']))<=0.000005
+print('20 activation traces passed at display precision')
