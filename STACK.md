@@ -1,6 +1,6 @@
 # Required merge order
 
-No actual PR numbers or URLs. Rows through 13 exist locally. M0–M1 local implementation tested at e3d021b690e3e3e8c5d087e635339e7da39474e1. Device and accessibility review outstanding. See RESUME for gaps. Other rows unstarted and unverified.
+No actual PR numbers or URLs. Rows through 14 exist locally. M0–M1 local implementation tested at e3d021b690e3e3e8c5d087e635339e7da39474e1. Device and accessibility review outstanding. See RESUME for gaps. Other rows unstarted and unverified.
 
 1. M0–M1 cortex/m01-foundation → main
 2. M2 cortex/m02-multiple-inputs → cortex/m01-foundation
@@ -34,3 +34,4 @@ M10 local implementation 1fe767606c81c303866af76acd95da27bb9a3394 · Compare vec
 M11 local implementation 429d98fe403708dd2dea9cd5210d047a81e6e745 · Inspect recorded CPU tensors and compare shapes and indexing. Python and Chromium checks passed. Visual review via emulation. Physical and assistive technology review outstanding. No GitHub PR.
 M12 local implementation 22ccf8caa0bf19be48cc6ecd7b4840a50b015a5d · Replay genuine autograd accumulation reset and detached inference. Python and Chromium checks passed. Visual review via emulation. Physical and assistive technology review outstanding. No GitHub PR.
 M13 local implementation 7e8123103ae6a2ed505f403e37879b363d35ffeb · Teach module setup and verify registered trainable tensors. Python and Chromium checks passed. Visual review via emulation. Physical and assistive technology review outstanding. No GitHub PR.
+M14 local implementation bd326d55d44ca5f92cb1921a3dd3231a1af0fd75 · Train a CPU model with DataLoader and verify held-out evaluation and restoration. Python and Chromium checks passed. Visual review via emulation. Physical and assistive technology review outstanding. No GitHub PR.
