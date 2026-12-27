@@ -1,1 +1,1 @@
-Latest local M10 on cortex/m10-numpy at 1fe767606c81c303866af76acd95da27bb9a3394. No remote or PR. M0–M10 local checkpoints, full release gates outstanding. Next implement m11-tensors. Recheck physical devices, WebKit and assistive technology.
+Latest local M11 on cortex/m11-tensors at 429d98fe403708dd2dea9cd5210d047a81e6e745. No remote or PR. M0–M11 local checkpoints, full release gates outstanding. Next implement m12-autograd. Recheck physical devices, WebKit and assistive technology.
