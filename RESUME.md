@@ -1,1 +1,1 @@
-Latest local M5 on cortex/m05-loss-functions at 848d2583aefa007581a136917d3aae293b74a78e. No remote or PR. M0–M5 local checkpoints, full release gates outstanding. Next implement m06-gradient-descent. Recheck physical devices, WebKit and assistive technology.
+Latest local M6 on cortex/m06-gradient-descent at 869b0300f2d69898c85f1613afe30549943b0bfc. No remote or PR. M0–M6 local checkpoints, full release gates outstanding. Next implement m07-calculus. Recheck physical devices, WebKit and assistive technology.

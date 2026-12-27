@@ -53,3 +53,10 @@ for example in lesson_result('[[3,1,2,4],[0,0,0,0],[6,1,0,2]].map(errors)'):
     out=[]
     exec('\n'.join(example['lines']),{'print':out.append})
     assert out==[float(example['frames'][-1]['printed'])]
+training=open('training.js').read()
+def experiment(call):
+    return lesson_result('(()=>{'+training+'\nreturn '+call+'})()')
+initial=experiment('proposal(1,.1)')
+assert initial==dict(prediction=2,error=-8,loss=64,gradient=-32,change=3.2,next=4.2)
+for rate,w in zip([.001,.1,.2,.25,.3],experiment('[.001,.1,.2,.25,.3].map(r=>Array.from({length:10}).reduce(w=>proposal(w,r).next,1))')):
+    assert abs(w-(5-4*(1-8*rate)**10))<1e-8
