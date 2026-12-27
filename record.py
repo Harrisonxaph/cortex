@@ -100,4 +100,31 @@ lesson('011 · Tensor playground',runtime,
        'Multiply dimensions to get the element count. Positions start at zero.',
        'grid = v.reshape(1, 4)\nlast = grid[0, 3]')
 assert torch.tensor([2.,1.,0.,3.]).reshape(2,2).tolist()==[[2.,1.],[0.,3.]]
+def autograd(x):
+    return [
+        ('import torch','Load tensor operations and automatic differentiation.'),
+        (f'x = torch.tensor({x}., requires_grad=True)','True is a Boolean switch. Track operations on this floating-point input.'),
+        ('loss = x * x','The graph records both uses of x.'),
+        ('loss.backward()','Send a starting slope of one backwards. Both multiplication paths contribute x.'),
+        ('first = x.grad.clone()','Read the gradient and copy it with clone so later additions do not alter this snapshot.'),
+        ('(x * x).backward()','Build a new graph and repeat. PyTorch adds the new contribution to the stored gradient.'),
+        ('second = x.grad.clone()','Save the accumulated result before clearing it.'),
+        ('x.grad = None','Remove the stored gradient before the next independent update. None means no gradient is stored.'),
+        ('frozen = x.detach()','Detach this result from the graph. It can still share storage with x.'),
+        ('with torch.no_grad():\n    estimate = x * x','with temporarily switches off recording for the indented calculation. It does not change the original input flag.'),
+        ('print(first, second, x.grad, estimate.requires_grad)','Check the single and doubled gradients, then verify reset and disabled tracking.')]
+lesson('012 · PyTorch autograd',runtime,
+       'Imagine counting a goal twice because the scoreboard was never cleared. At x = 3, the slope of x squared is 3 + 3 = 6. A second backward pass adds another 6 to give 12.',
+       [['By hand first','Use slope = 2 * x. A running total begins at zero. total += slope adds a contribution. Unlike our scalar engine, PyTorch leaves previous leaf gradients in place.'],
+        ['When to accumulate','Adding contributions intentionally lets several small batches contribute to one update. Scale losses to match the desired average. For ordinary separate updates, clear gradients each time.']],
+       [('Positive',autograd(3)),('Negative',autograd(-2)),('Zero',autograd(0))],
+       'Write a fresh calculation for x = 5. Diagnose a gradient of 20 when you expected 10.',
+       'Clear the old contribution before rebuilding the expression.',
+       'x.grad = None\nloss = x * x\nloss.backward()\nprint(x.grad)')
+for v in [3,-2,0]:
+    scope={}
+    for code,_ in autograd(v)[:-1]:
+        exec(code,scope)
+    assert scope['first']==2*v and scope['second']==4*v
+    assert scope['x'].grad is None and not scope['estimate'].requires_grad
 Path('recordings.js').write_text('const recordings = '+json.dumps(records,ensure_ascii=False)+'\n')
