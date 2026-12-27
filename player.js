@@ -6,12 +6,14 @@ let stopLesson=()=>{}
 function openLesson(){
  pause()
  stopLesson()
+ stopLesson=()=>{}
  const id=Number(menu.value)
  localStorage.setItem('lesson',String(id))
  first.hidden=id!==0
  studio.hidden=!id
  if(!id)return
  const lesson=lessons[id-1]
+ if(lesson.open)return lesson.open()
  const saved=state.work?.[id]||{}
  const values=lesson.values.map((v,j)=>Number.isInteger(saved.values?.[j])&&saved.values[j]>=(lesson.min?.[j]??(j<2?0:-6))&&saved.values[j]<=(lesson.choices?.[j]?.length-1||6)?saved.values[j]:v)
  let step=Number.isInteger(saved.step)?saved.step:0

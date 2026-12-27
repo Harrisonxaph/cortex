@@ -13,6 +13,11 @@ function restore(raw){
    if(!/^[1-9][0-9]*$/.test(id)||!w||!Array.isArray(w.values)||!w.values.every(Number.isFinite)||!Number.isInteger(w.step)||typeof w.draft!=="string")throw Error()
   }
  }
+ if(s.model){
+  const pair=a=>Array.isArray(a)&&a.length===2&&a.every(v=>Number.isFinite(v)&&Math.abs(v)<=4)
+  const rows=s.model.layers
+  if(!pair(s.model.inputs)||!Array.isArray(rows)||rows.length<1||rows.length>4||!rows.every((row,i)=>Array.isArray(row)&&(row.length===2||i===rows.length-1&&row.length===1)&&row.every(n=>pair(n.weights)&&Array.isArray(n.enabled)&&n.enabled.length===2&&n.enabled.every(v=>typeof v==="boolean")&&Number.isFinite(n.bias)&&Math.abs(n.bias)<=4&&[0,1,2,3].includes(n.rule)&&typeof n.on==="boolean")))throw Error()
+ }
  return s
 }
 let state=structuredClone(initial)
