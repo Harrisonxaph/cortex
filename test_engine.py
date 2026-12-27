@@ -1,0 +1,27 @@
+import json
+import subprocess
+from itertools import product
+
+def evaluate(script):
+    source = open('engine.js').read() + '\nconsole.log(JSON.stringify('+script+'))'
+    return json.loads(subprocess.check_output(['node'],input=source,text=True))
+
+cases=list(product([-6,0,5],[-6,0,2],[-6,0,1]))
+for values,frames in zip(cases,evaluate(f'{json.dumps(cases)}.map(trace)'),strict=True):
+    x,w,b=values
+    env={}
+    printed=[]
+    for i,frame in enumerate(frames):
+        assert frame['before']==(frames[i-1]['after'] if i else 'empty')
+        if i in [1,2,3,7,8]:
+            exec(frame['lines'][frame['line']],{'print':printed.append},env)
+        assert frame['after']==(', '.join(f'{k} = {v} (int)' for k,v in env.items()) or 'empty')
+        assert frame['printed']==(printed[0] if printed else None)
+    assert printed==[x*w+b]
+program='input_value=6\nweight=4\nbias=7\noutput=bias+(weight*input_value)\nprint(output)'
+assert evaluate(f'assess({json.dumps(program)})')['ok']
+for bad in [program.replace('bias+','bias*'),program.replace('bias+(weight*input_value)','31'),program+'\nprint(output)']:
+    assert not evaluate(f'assess({json.dumps(bad)})')['ok']
+assert evaluate("assess('output=2+3*goals',true)")['ok']
+assert not evaluate("assess('output=goals*(3+2)',true)")['ok']
+print('27 Python traces and assessment checks passed')
