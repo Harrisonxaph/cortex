@@ -127,4 +127,36 @@ for v in [3,-2,0]:
         exec(code,scope)
     assert scope['first']==2*v and scope['second']==4*v
     assert scope['x'].grad is None and not scope['estimate'].requires_grad
+definition="""class Rover(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.layers = nn.Sequential(nn.Linear(1, 1), nn.ReLU())
+
+    def forward(self, x):
+        return self.layers(x)"""
+def module(x):
+    return [
+        ('import torch','Import the tensor library.'),
+        ('from torch import nn','Bring its neural network components into scope.'),
+        (definition,'Define a new class. Read the three setup notes above before constructing it.'),
+        ('model = Rover()','Create one instance. The registered linear layer starts with random parameters. We set known values next.'),
+        ('with torch.no_grad():\n    model.layers[0].weight.fill_(2.)\n    model.layers[0].bias.fill_(1.)','Select the first layer by index. Fill its weight and bias without recording this setup. A trailing underscore signals an in-place change.'),
+        (f'x = torch.tensor([[{x}.]])','Use one example with one feature. The two pairs of brackets give shape (1, 1).'),
+        ('output = model(x)','Calling the instance invokes forward through the module machinery. The linear result passes through ReLU.'),
+        ('print(output.item(), list(model.parameters()))','item extracts a single Python number. list gathers registered parameter tensors for inspection.')]
+lesson('013 · PyTorch model builder',runtime,
+       'Build a detector for positive readings. Its rule is max(0, 2 × x + 1). At 5 it gives 11, at −2 it gives 0. Count two adjustable numbers, one weight and one bias.',
+       [['1 · Inheritance','class Rover(nn.Module) creates a specialised kind of Module. It inherits ways to find parameters and manage training mode. The colon opens the class body.'],
+        ['2 · Setup','def __init__(self) runs when creating a Rover. self is the new object. super() lets it call the inherited setup. Run super().__init__() before assigning layers so Module can register them.'],
+        ['3 · Composition','self.layers stores a Sequential object. It calls its components in order. Linear(1, 1) maps one feature to one output. ReLU clips negative results. def forward(self, x) takes a tensor and return self.layers(x) sends back the result.']],
+       [('Positive',module(5)),('Negative',module(-2)),('Zero',module(0))],
+       'Design a Sequential network mapping two features to three hidden units and one output. Fix any mismatch between the hidden width and final input width.',
+       'Use ReLU between the linear layers. Count each bias.',
+       'model = nn.Sequential(nn.Linear(2, 3), nn.ReLU(), nn.Linear(3, 1))\n# 6 + 3 + 3 + 1 = 13')
+for x in [5,-2,0]:
+    scope={}
+    for code,_ in module(x)[:-1]:
+        exec(code,scope)
+    assert scope['output'].item()==max(0,2*x+1)
+    assert sum(p.numel() for p in scope['model'].parameters())==2
 Path('recordings.js').write_text('const recordings = '+json.dumps(records,ensure_ascii=False)+'\n')
