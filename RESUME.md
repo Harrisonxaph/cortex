@@ -1,1 +1,1 @@
-Latest local M7 on cortex/m07-calculus at e47b14580fb98e488134e20fd97b331d798d280e. No remote or PR. M0–M7 local checkpoints, full release gates outstanding. Next implement m08-backpropagation. Recheck physical devices, WebKit and assistive technology.
+Latest local M8 on cortex/m08-backpropagation at 7c7ed4d4573108d861a209f73e31e21f7f5ec170. No remote or PR. M0–M8 local checkpoints, full release gates outstanding. Next implement m09-autodiff. Recheck physical devices, WebKit and assistive technology.

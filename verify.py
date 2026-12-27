@@ -94,3 +94,9 @@ with sync_playwright() as p:
     page.locator('#sliders select').select_option('4')
     assert 'estimate 4.001' in page.inner_text('#reading')
     page.screenshot(path='/tmp/slope.png')
+    page.select_option('#menu','7')
+    for _ in range(9):
+        page.click('#advance')
+    assert 'Printed — 4' in page.inner_text('#snapshot')
+    page.evaluate('scrollTo(0,0)')
+    page.screenshot(path='/tmp/reverse.png')

@@ -65,3 +65,18 @@ for case in lesson_result('[-5,0,2].flatMap(x=>sizes.map((_,i)=>slope([x,i])))')
     exec('\n'.join(case['lines'][:-1]),scope)
     assert abs(scope['estimate']-scope['exact']-scope['dx'])<1e-9
     assert scope['exact']==float(case['frames'][-1]['printed'])
+for case in lesson_result('[[2,3],[0,1],[4,6]].map(reverse)'):
+    scope={}
+    exec('\n'.join(case['lines'][:-1]),scope)
+    assert (scope['grad_a'],scope['grad_b'])==(1+scope['b'],scope['a'])
+grads=lesson_result('(()=>{'+net+'''
+const m=fresh()
+m.layers[0].forEach(n=>n.rule=3)
+return backward(m,[1])
+})()''')
+def objective(W):
+    return 0.5*(np.tanh(W@np.array([2.,1.]))@np.array([1.,-.5])-1)**2
+for i,j in product(range(2),repeat=2):
+    h=np.zeros_like(W)
+    h[i,j]=1e-5
+    assert abs((objective(W+h)-objective(W-h))/2e-5-grads[0][i]['weights'][j])<1e-5

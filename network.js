@@ -102,6 +102,8 @@ for row in weights:
   $('details').textContent=terms.join(' · ')+' · With bias '+n.bias+' the sum is '+fmt(d.sum)+'. '+(n.on?functions[n.rule].name:'Disabled')+' → '+fmt(d.y)
   $('neuronCode').textContent='import math\ninputs = ['+d.x.map(fmt)+']\nw = ['+n.weights.map((v,k)=>n.enabled[k]?v:0)+']\nx = inputs[0]*w[0] + inputs[1]*w[1] + '+n.bias+'\noutput = '+(n.on?functions[n.rule].formula:'0')
   $('report').textContent='Layer outputs (rounded) — '+rows.map(row=>row.map(d=>fmt(d.y)).join(', ')).join(' → ')
+  const gradients=backward(model,rows.at(-1).map(()=>0))[l][j]
+  $("details").textContent+=" · Optional lesson 008 preview. For zero targets and half the sum of squared errors, weight gradients are "+gradients.weights.map(fmt).join(", ")+" and bias gradient is "+fmt(gradients.bias)+". ReLU uses zero slope at zero."
   state.model=model;save()
  }
  function rebuild(){
@@ -133,3 +135,27 @@ for row in weights:
  rebuild()
 }
 lessons.push({title:'004 · Brain builder',open:builder})
+
+// Half squared error summed over outputs. Inactive units propagate zero.
+function backward(model,target){
+ const tape=forward(model)
+ if(target.length!==tape.at(-1).length)throw Error('Match target width.')
+ let incoming=tape.at(-1).map((node,j)=>node.y-target[j])
+ const grads=[]
+ for(let i=model.layers.length-1;i>=0;i--){
+  const previous=tape[i][0].x.map(()=>0)
+  grads[i]=model.layers[i].map((n,j)=>{
+   const {x,y,sum}=tape[i][j]
+   const slope=[1,Number(sum>0),y*(1-y),1-y*y][n.rule]
+   const bias=n.on?incoming[j]*slope:0
+   const weights=x.map((v,k)=>{
+    if(!n.enabled[k])return 0
+    previous[k]+=bias*n.weights[k]
+    return bias*v
+   })
+   return {bias,weights}
+  })
+  incoming=previous
+ }
+ return grads
+}
