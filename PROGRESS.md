@@ -5,3 +5,4 @@ Local M1 checks passed. Desktop screenshot reviewed. Pattern matching replaced w
 M2 Trace list indexing and paired products in a reusable player. Local checkpoint 3f5d541a5b45458ae15e0981fe121bc48910b3b1. See verify.py and test_engine.py.
 M3 Trace activation calls and compare four response curves. Local checkpoint 0ec46987b466ebf65a9bccb02815cacaa96e20d7. See verify.py and test_engine.py.
 M4 Build and inspect small dense networks verified against NumPy. Local checkpoint 55419760d2caad4f108aaed8b78cec127f6f4bcb. See verify.py and test_engine.py.
+M5 Compare absolute and squared errors and preserve lesson order. Local checkpoint 848d2583aefa007581a136917d3aae293b74a78e. See verify.py and test_engine.py.

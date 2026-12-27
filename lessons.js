@@ -116,3 +116,41 @@ lessons.push({
  hint:'Return x inside the positive branch. Put return 0 one level further left.',
  check:s=>/^def energy\(x\):\n    if x *> *0:\n        return x\n    return 0$/.test(s.trimEnd())?'':'Check the function name, colon and indentation. Use x > 0 and return the original positive input.'
 })
+
+function errors([p,q,t,u]){
+ const a=p-t,b=q-u,m=(a*a+b*b)/2
+ const lines=[
+  'first = '+p+' - '+t,'second = '+q+' - '+u,
+  'distance = abs(first)','square_a = first ** 2','square_b = second ** 2',
+  'mean = (square_a + square_b) / 2','print(mean)'
+ ]
+ const frames=[]
+ let after=''
+ const step=(why,name,value,printed='')=>{
+  const before=after
+  if(name)after+=(after?', ':'')+name+' = '+value+(name==='mean'?' (float)':' (int)')
+  frames.push({line:frames.length,why,before,after,printed})
+ }
+ step('Subtract the observed value from the prediction. Positive means too high, negative too low.','first',a)
+ step('Keep the second miss separate. Adding signed misses could hide errors of opposite signs.','second',b)
+ step('abs drops the sign. This measures distance without direction. Removing this comparison will not change the mean square.','distance',Math.abs(a))
+ step('** raises to a power. Squaring means multiplying the number by itself. '+a+' × ('+a+') = '+a*a+'.','square_a',a*a)
+ step('Square the second difference too. Doubling a miss quadruples its squared cost.','square_b',b*b)
+ step('Parentheses add both costs before / divides by the count. Division gives a float. Without parentheses only the second cost would be halved.','mean',m)
+ step('Print the mean squared error. A smaller value means closer predictions on these two examples.','',null,m.toFixed(1))
+ return {lines,frames}
+}
+lessons.push({
+ title:'005 · Prediction errors',names:['Forecast A','Forecast B','Actual A','Actual B'],values:[3,1,2,4],min:[0,0,0,0],
+ story:'You predict 3 and 1 goals. Teams score 2 and 4. How far off were you? The errors are 1 and −3. Absolute distances are 1 and 3. Squaring gives 1 and 9, averaging gives (1 + 9) / 2 = 5. A loss is a score we try to reduce. For categories such as win or lose, we can instead penalise assigning a low probability to the real result. A confident wrong prediction then costs more.',
+ build:errors,
+ diagram([p,q,t,u],f){
+  return [p-t,q-u].map((v,i)=>`<text fill="currentColor" x="8" y="${42+i*72}">${i?'B':'A'}</text><rect x="36" y="${20+i*72}" height="28" width="${8*v*v}" fill="${f.line===3+i?'#ffcb76':'#a98bff'}"/><text fill="currentColor" x="${40+8*v*v}" y="${42+i*72}">${v*v}</text>`).join('')
+ },
+ reading:([p,q,t,u])=>'Bar lengths show squared errors. Mean absolute error = '+(Math.abs(p-t)+Math.abs(q-u))/2+' · Mean squared error = '+((p-t)**2+(q-u)**2)/2,
+ repair:'The expression 1 + 9 / 2 gives 5.5. Rewrite it with parentheses to average the two costs.',
+ fix:s=>s.replace(/ /g,'')==='(1+9)/2',reason:'Group the two numbers before division.',
+ challenge:'Two landing errors are stored in a and b. Write one line assigning the mean of their squares to loss. Use ** 2.',
+ hint:'Put the addition inside parentheses, then divide by two.',
+ check:s=>s.replace(/ /g,'')==='loss=(a**2+b**2)/2'?'':'Square each error separately and check the order of operations.'
+})
