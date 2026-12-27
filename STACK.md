@@ -1,6 +1,6 @@
 # Required merge order
 
-No actual PR numbers or URLs. Rows through 15 exist locally. M0–M1 local implementation tested at e3d021b690e3e3e8c5d087e635339e7da39474e1. Device and accessibility review outstanding. See RESUME for gaps. Other rows unstarted and unverified.
+No actual PR numbers or URLs. Rows through 16 exist locally. M0–M1 local implementation tested at e3d021b690e3e3e8c5d087e635339e7da39474e1. Device and accessibility review outstanding. See RESUME for gaps. Other rows unstarted and unverified.
 
 1. M0–M1 cortex/m01-foundation → main
 2. M2 cortex/m02-multiple-inputs → cortex/m01-foundation
@@ -36,3 +36,4 @@ M12 local implementation 22ccf8caa0bf19be48cc6ecd7b4840a50b015a5d · Replay genu
 M13 local implementation 7e8123103ae6a2ed505f403e37879b363d35ffeb · Teach module setup and verify registered trainable tensors. Python and Chromium checks passed. Visual review via emulation. Physical and assistive technology review outstanding. No GitHub PR.
 M14 local implementation bd326d55d44ca5f92cb1921a3dd3231a1af0fd75 · Train a CPU model with DataLoader and verify held-out evaluation and restoration. Python and Chromium checks passed. Visual review via emulation. Physical and assistive technology review outstanding. No GitHub PR.
 M15 local implementation ea114fb03e13bebb6d897c7ffbc00eca684d39b7 · Compare optimisation trajectories and verify fifty parameter steps with Torch. Python and Chromium checks passed. Visual review via emulation. Physical and assistive technology review outstanding. No GitHub PR.
+M16 local implementation fb9a58d956268c6704d28c6f99c7c73120c41858 · Compare five generalisation experiments with restored validation checkpoints. Python and Chromium checks passed. Visual review via emulation. Physical and assistive technology review outstanding. No GitHub PR.
