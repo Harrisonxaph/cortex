@@ -1,4 +1,5 @@
 """Offline authoring only. Execute trusted examples checked into this repository."""
+from capture import execute
 import contextlib
 import io
 import json
@@ -11,6 +12,8 @@ def describe(value):
     import types
     if "torch" in globals() and isinstance(value,(torch.utils.data.DataLoader,torch.utils.data.Dataset)):
         return type(value).__name__+" length "+str(len(value))
+    if isinstance(value,types.FunctionType):
+        return value.__name__+" (function)"
     if isinstance(value,types.ModuleType):
         return value.__name__+" (module)"
     if isinstance(value,type):
@@ -27,9 +30,9 @@ def lesson(title,runtime,story,preparation,examples,challenge,hint,solution):
         frames=[]
         with contextlib.redirect_stdout(output):
             for code,why in rows:
-                exec(code,scope)
+                events=execute(code,scope,describe)
                 memory={k:describe(v) for k,v in scope.items() if not k.startswith('_')}
-                frames.append(dict(code=code,why=why,memory=memory,output=output.getvalue()))
+                frames.append(dict(code=code,why=why,memory=memory,output=output.getvalue(),events=events))
         runs.append(dict(label=label,frames=frames))
     records.append(dict(title=title,runtime=runtime,story=story,preparation=preparation,
                         runs=runs,challenge=challenge,hint=hint,solution=solution))
@@ -82,6 +85,7 @@ for x in [[[2,1],[0,2]],[[1,0]]]:
     np.testing.assert_allclose(scope['output'],expected)
 import torch
 runtime='PyTorch '+torch.__version__+' CPU'
+torch.manual_seed(42)
 def tensors(row):
     return [
         ('import torch','Load PyTorch. This recording uses the CPU.'),

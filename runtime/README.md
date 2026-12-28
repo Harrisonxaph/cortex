@@ -1,0 +1,1 @@
+Unmodified browser runtime files from pyodide 0.27.7 on npm. Pyodide is distributed under MPL 2.0. Source at https://github.com/pyodide/pyodide/tree/0.27.7 and CPython at https://github.com/python/cpython/tree/v3.12.7. These files load only when a learner requests browser Python. No package manager or remote service is required at runtime.

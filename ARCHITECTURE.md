@@ -1,3 +1,19 @@
-# Architecture
+# Runtime and boundaries
 
-Static HTML and SVG bind to lab.js. State version 1 contains scalar inputs, step, drafts, hints and attempts in localStorage. sw.js precaches the shell. Bump cache version with changes. Extract pure trace producers before loops.
+The application is plain browser JavaScript and SVG. index.html supplies the shell. lab.js binds the first lesson to the reusable integer evaluator and trace in engine.js. The evaluator accepts a narrow grammar and checks varied examples. It never evaluates learner text as JavaScript or Python. The M2–M8 numerical lessons combine lessons.js and player.js with custom labs in network.js and training.js. arena.js and diagnostics.js handle later controlled comparisons. guide.js supplies refreshers, settings and evidence.
+
+record.py is an authoring tool. It executes fixed source strings in this repository locally. It does not read notebook drafts or exported programs. Run it only on trusted source. Its output, recordings.js, contains real snapshots. workshop.js renders those offline. Some steps cover several physical lines, especially loops. The separate on-demand Python editor runs bounded ordinary Python. PyTorch remains a recorded or local desktop runtime. The optional local scripts use Python, NumPy and PyTorch. The browser labels ordinary JavaScript and recorded runs separately.
+
+experiment.js uses the same forward and backward calculations as the builder. qualify.js starts worker.js for deterministic full-batch runs. At most 300 epochs, eight hidden units and 96 examples are allowed. Changing a design, cancelling or leaving the lesson terminates the worker. The arena has a bounded 100-step scalar loop. The learning chamber caps history at 500 updates and rejects weight magnitudes above 1e9.
+
+## Data and cache
+
+Version 1 progress lives at localStorage key cortex. It includes lesson, slider values, step, work by zero-based lesson index, model, attempts, events, notes, hints, settings and last final report. A separate lesson key supports older visits. The scalar form, workshop drafts and builder model resume locally. The learning chamber checkpoint is in memory. Backups replace local state. Validation covers the main structure and common malformed records. Imported evidence is self-reported and editable. Large histories may hit quota. IndexedDB is the next storage option for long-lived student records.
+
+The service worker precaches the root, HTML and every runtime script. Use a dedicated origin. Increment the cache name with changes and close old tabs before testing upgrades. Storage clearing removes cached lessons and progress. No analytics, external fonts, public code execution, training service or remote API is used.
+
+## Optional Python execution
+
+practice.js launches python-worker.js with a local Pyodide distribution and practice.py. The worker is reused while the workshop is open. Every exercise case receives a fresh namespace. Closing the workshop, cancellation or timeout terminates the worker. The application does not post learner source to a server. The loader fetches static runtime files from the current site only. Static caching is demand driven, so repeat a successful online execution after changing builds. The restricted editor allows numerical statements, selected built-ins, math functions, conditions, simple functions and loops. It is designed for learner code on the learner’s device. Do not reuse it as a hostile-code sandbox or public evaluator.
+
+Limits include 3,000 source characters, 40 range entries, 200 trace events, bounded arithmetic results and a 30-second worker deadline. These are instructional limits and do not provide OS-level memory isolation. Full library exercises use the unmodified local Python examples. capture.py takes CPython line snapshots during trusted recording. block.js reconstructs changed values as the selected event advances. The learner can step through the top-level training loop, including repeated batches. Library internals and nested Python frames are outside this recorded view.

@@ -7,6 +7,18 @@ function restore(raw){
     !Array.isArray(s.attempts)||!s.attempts.every(a=>a&&typeof a.kind==='string'&&
       typeof a.value==='string'&&typeof a.ok==='boolean'&&Number.isFinite(a.time)&&Number.isInteger(a.hints))||
     typeof s.answer!=='string'||typeof s.repair!=='string'||!Number.isInteger(s.hints)||s.hints<0)throw Error()
+ if(s.reviews!==undefined&&(!Array.isArray(s.reviews)||!s.reviews.every(r=>
+   r&&Number.isInteger(r.index)&&s.attempts[r.index]?.ungraded&&[0,5,6,7].includes(r.level)&&
+   typeof r.note==='string'&&Number.isFinite(r.time))))throw Error()
+ for(const field of ['solutions','nudges']){
+  const values=s[field]
+  if(values!==undefined&&(!values||typeof values!=='object'||Array.isArray(values)||Object.values(values).some(v=>typeof v!==(field==='solutions'?'string':'boolean'))))throw Error()
+ }
+ if(s.source!==undefined&&typeof s.source!=='string')throw Error()
+ if(s.lesson!==undefined&&(!Number.isInteger(s.lesson)||s.lesson<0||s.lesson>19))throw Error()
+ if(s.evaluated!==undefined&&(!Array.isArray(s.evaluated)||!s.evaluated.every(id=>typeof id==='string')))throw Error()
+ if(s.events!==undefined&&(!Array.isArray(s.events)||!s.events.every(e=>e&&typeof e.action==='string'&&Number.isInteger(e.id)&&Number.isFinite(e.time))))throw Error()
+ if(s.design!==undefined&&(!s.design||typeof s.design!=='object'||!/^([0-8])$/.test(s.design.dataset)))throw Error()
  if(s.work!==undefined){
   if(!s.work||typeof s.work!=="object"||Array.isArray(s.work))throw Error()
   for(const [id,w] of Object.entries(s.work)){
@@ -26,11 +38,14 @@ try{state=restore(localStorage.getItem('cortex'))}catch{}
 let timer
 const names=['Input','Weight','Bias']
 function save(){
+ lastReport.hidden=!state.report;lastReport.onclick=()=>exportReport(state.report)
  state.answer=answer.value
  state.repair=repair.value
  const passed=k=>state.attempts.some(a=>a.kind===k&&a.ok)
- levels.textContent='Python '+(passed('implementation')?4:0)+' · Mathematics '+(passed('prediction')?3:0)+' · Neural engineering '+(passed('repair')?4:0)+' · PyTorch 0'
- evidence.textContent=state.attempts.slice().reverse().map(a=>new Date(a.time).toLocaleString()+' · '+a.kind+' · '+(a.ok?'passed':'retry')+' · '+a.hints+' coding hints\n'+a.value).join('\n')
+ const solved=key=>state.attempts.some(a=>a.ok&&a.kind.startsWith('Python test '+key+' '))
+ levels.textContent='Python '+(passed('implementation')||state.attempts.some(a=>a.ok&&a.kind.startsWith('Python test '))?4:0)+' · Mathematics '+(solved('cost')||solved('paths')?4:passed('prediction')?3:0)+' · Neural engineering '+(passed('repair')||solved('learn')||solved('count')?4:0)+' · PyTorch '+(passed('Torch prediction')?3:0)
+ activity.textContent='Lessons visited '+new Set(state.events?.filter(e=>e.action==='view').map(e=>e.id)).size+' / 20 · Demonstrations finished '+new Set(state.events?.filter(e=>e.action==='demo').map(e=>e.id)).size
+ evidence.textContent=state.attempts.slice().reverse().map(a=>new Date(a.time).toLocaleString()+' · '+a.kind+' · '+(a.ok?'passed':a.ungraded?'ungraded':'retry')+' · '+a.hints+' hints so far\n'+a.value).join('\n')
  try{localStorage.setItem('cortex',JSON.stringify(state))}catch{log.textContent='Storage unavailable. Export this session.';return}
  log.textContent=state.attempts.length+' attempts saved on this device. Structure checks do not certify mastery.'
 }
@@ -60,7 +75,7 @@ function draw(){
  save()
 }
 function pause(){clearTimeout(timer);timer=null;play.textContent='Play'}
-function move(i){pause();state.step=Math.max(0,Math.min(8,i));draw()}
+function move(i){pause();state.step=Math.max(0,Math.min(8,i));if(state.step===8)track('demo',0);draw()}
 function run(){
  play.textContent='Pause'
  timer=setTimeout(()=>{move(state.step+1);if(state.step<8)run()},Number(speed.value))
@@ -77,8 +92,15 @@ names.forEach((name,j)=>{
  label.querySelector('input').oninput=e=>{state.values[j]=Number(e.target.value);move(0)}
  controls.append(label)
 })
+function track(action,id){
+ state.events??=[]
+ if(!state.events.some(e=>e.action===action&&e.id===id)){
+  state.events.push({action,id,time:Date.now()})
+  save()
+ }
+}
 function record(kind,value,ok,element,message){
- state.attempts.push({kind,value,ok,time:Date.now(),hints:state.hints})
+ state.attempts.push({kind,value,ok,ungraded:message.includes("review"),time:Date.now(),hints:state.hints})
  element.textContent=ok?'Correct. '+message:message
  save()
 }
@@ -91,7 +113,7 @@ testCode.onclick=()=>{
  const {ok,message}=assess(answer.value)
  record('implementation',answer.value,ok,review,message)
 }
-hint.onclick=()=>{review.textContent=state.hints++?'Use output = input_value * weight + bias after the assignments.':'Store hours, rate and starting charge in that order.';save()}
+hint.onclick=()=>{state.hints++;review.textContent=state.batteryHint?'Use output = input_value * weight + bias after the assignments.':'Store hours, rate and starting charge in that order.';state.batteryHint=true;save()}
 answer.oninput=repair.oninput=save
 download.onclick=()=>{
  const a=document.createElement('a')

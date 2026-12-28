@@ -9,6 +9,11 @@ function openLesson(){
  stopLesson()
  stopLesson=()=>{}
  const id=Number(menu.value)
+ document.title=menu.selectedOptions[0].textContent+' · Cortex'
+
+ state.lesson=id
+ track('view',id)
+ save()
  localStorage.setItem('lesson',String(id))
  first.hidden=id!==0
  studio.hidden=!id
@@ -54,7 +59,7 @@ function openLesson(){
   $('snapshot').textContent='Before — '+(f.before||'empty')+'. Now — '+f.after+'. Printed — '+(f.printed===''?'nothing':f.printed)
   $('past').innerHTML=frames.slice(0,step+1).map(t=>'<li>'+t.why+'</li>').join('')
   persist()
-  if(step===frames.length-1)stop()
+  if(step===frames.length-1){track('demo',id);stop()}
  }
  lesson.names.forEach((n,j)=>{
   const label=document.createElement('label')
@@ -90,7 +95,7 @@ function openLesson(){
  render()
 }
 lessons.forEach((lesson,i)=>menu.add(new Option(lesson.title,i+1)))
-menu.value=localStorage.getItem('lesson')||'0'
+menu.value=String(state.lesson??localStorage.getItem('lesson')??0)
 if(menu.selectedIndex<0)menu.value='0'
 menu.onchange=openLesson
 openLesson()

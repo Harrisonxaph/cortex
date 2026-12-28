@@ -1,10 +1,21 @@
+import sys
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from threading import Thread
+
+class QuietHandler(SimpleHTTPRequestHandler):
+    def log_message(self,*args):
+        pass
+
+server=ThreadingHTTPServer(('127.0.0.1',0),QuietHandler)
+Thread(target=server.serve_forever,daemon=True).start()
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
-    browser=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+    browser=p.webkit.launch() if '--webkit' in sys.argv else p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
     page=browser.new_page(has_touch=True,reduced_motion='reduce')
     page.set_default_timeout(5000)
-    page.on('pageerror',lambda e: print(e))
-    page.goto('http://127.0.0.1:8061/')
+    errors=[]
+    page.on("pageerror",lambda e:errors.append(str(e)))
+    page.goto(f'http://127.0.0.1:{server.server_port}/')
     page.wait_for_selector('#offline:not(:empty)',timeout=4000)
     for width in [375,390,430,768,820,1024,1440]:
         page.set_viewport_size(dict(width=width,height=850))
@@ -13,11 +24,11 @@ with sync_playwright() as p:
     for _ in range(8):
         page.tap('#next')
     assert 'Printed — 11' in page.inner_text('#memory')
-    page.locator('input').nth(1).press('Home')
-    page.context.set_offline(True)
+    page.locator('#controls input').nth(1).press('Home')
+    server.shutdown()
+    server.server_close()
     page.reload()
     assert '-29' in page.inner_text('#math')
-    page.context.set_offline(False)
     page.click('#restart')
     page.select_option('#speed','750')
     page.click('#play')
@@ -169,3 +180,98 @@ with sync_playwright() as p:
     assert '13 ' in page.inner_text('#printed'),page.inner_text('#printed')
     page.locator('#program').scroll_into_view_if_needed()
     page.screenshot(path='/tmp/sample.png')
+    page.select_option('#menu','19')
+    assert server.socket.fileno() < 0
+    page.reload()
+    page.fill('#features','a and b map to 2a')
+    page.fill('#params','17')
+    page.click('#design button')
+    page.wait_for_function("document.getElementById('runStatus').textContent=='Training complete.'",timeout=5000)
+    page.fill('#bug','opt.zero_grad()\nloss.backward()\nopt.step()')
+    page.click('#fixBug')
+    page.fill('#decisions','Tanh for smooth inputs. Compare dot products.')
+    page.click('#finalise')
+    page.wait_for_function("!document.getElementById('exportRun').disabled",timeout=5000)
+    with page.expect_download() as report:
+        page.click('#exportRun')
+    report.value.save_as('/tmp/cortex-report.json')
+    page.locator('#learning').scroll_into_view_if_needed()
+    page.screenshot(path='/tmp/final.png')
+    for i in range(20):
+        page.select_option('#menu',str(i))
+        for width in [375,390,430,768,820,1024,1440]:
+            page.set_viewport_size(dict(width=width,height=820))
+            assert page.evaluate('document.documentElement.scrollWidth')<=width,(i,width)
+    page.set_viewport_size(dict(width=844,height=390))
+    for i in [0,3,5,14,19]:
+        page.select_option('#menu',str(i))
+        assert page.evaluate('document.documentElement.scrollWidth')<=844
+    print('20 lessons, 140 portrait/desktop width checks and five landscape checks passed')
+    page.select_option('#menu','11')
+    page.fill('#torchGuess','16')
+    page.click('#torchCheck')
+    assert 'PyTorch 3' in page.inner_text('#levels')
+    page.locator('#guide summary').first.click()
+    page.check('#large')
+    page.reload()
+    assert page.is_checked('#large')
+    if not page.is_visible('#large'):
+        page.locator('#guide summary').first.click()
+    page.uncheck('#large')
+    page.select_option('#menu','3')
+    page.click('#clearModel')
+    page.select_option('#direction','reverse')
+    assert page.input_value('#unit')=='1,0'
+    assert 'Gradient of sum 1.5' in page.inner_text('#passInfo')
+    page.click('#passNext')
+    assert page.input_value('#unit')=='0,1'
+    page.click('#passPlay')
+    page.click('#passPlay')
+    page.click('#magnify')
+    page.click('#resetCamera')
+    page.locator('#studio details summary').first.click()
+    page.click('#adjust')
+    assert 'Loss 1.125' in page.inner_text('#updates')
+    page.click('#undoStep')
+    assert '1.5, 0 → 1.5' in page.inner_text('#report')
+    page.select_option('#menu','13')
+    page.click("#rewind")
+    for _ in range(6):
+        page.click('#advance')
+    page.click('#inside summary')
+    page.locator('#blockRange').press('End')
+    assert 'Block complete' in page.inner_text('#blockNote')
+    assert 'first weight = 2.1875' in page.inner_text('#blockValues')
+    page.locator('#blockNote').scroll_into_view_if_needed()
+    page.screenshot(path='/tmp/block.png')
+    page.get_by_text('Add learning evidence',exact=True).click()
+    page.fill('#notes','I changed the sensor input and wrote a rule.')
+    page.select_option('#kind',label='Independent implementation')
+    page.click('#addEvidence')
+    page.locator('#submission').locator('xpath=ancestor::details/summary').click()
+    page.select_option('#judgement','6')
+    page.fill('#observedWork','Two new rows passed.')
+    page.click('#fileReview')
+    assert 'unobserved' in page.inner_text('#reviewResult')
+    page.check('#witness')
+    page.click('#fileReview')
+    assert 'Observed level 6' in page.inner_text('#reviewLog')
+    assert 'Python 6' not in page.inner_text('#levels')
+    assert not errors,errors
+    page.select_option('#menu','3')
+    page.set_viewport_size(dict(width=390,height=844))
+    page.evaluate('scrollTo(0,0)')
+    page.screenshot(path='/tmp/new-builder.png')
+    timing=page.evaluate("""async()=>{
+      const input=document.querySelector('#sensors input'),times=[]
+      for(let i=0;i<60;i++){
+        await new Promise(requestAnimationFrame)
+        const start=performance.now()
+        input.value=i%5
+        input.dispatchEvent(new Event('input',{bubbles:true}))
+        document.querySelector('#map').getBoundingClientRect()
+        times.push(performance.now()-start)
+      }
+      return times.sort((a,b)=>a-b)[56]
+    }""")
+    print('60 sensor input events, p95 handler and layout ms',timing)
