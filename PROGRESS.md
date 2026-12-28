@@ -15,3 +15,4 @@ M11 Inspect recorded CPU tensors and compare shapes and indexing. Local checkpoi
 M12 Replay genuine autograd accumulation reset and detached inference. Local checkpoint 22ccf8caa0bf19be48cc6ecd7b4840a50b015a5d. See verify.py and test_engine.py.
 M13 Teach module setup and verify registered trainable tensors. Local checkpoint 7e8123103ae6a2ed505f403e37879b363d35ffeb. See verify.py and test_engine.py.
 M14 Train a CPU model with DataLoader and verify held-out evaluation and restoration. Local checkpoint bd326d55d44ca5f92cb1921a3dd3231a1af0fd75. See verify.py and test_engine.py.
+M15 Compare optimisation trajectories and verify fifty parameter steps with Torch. Local checkpoint ea114fb03e13bebb6d897c7ffbc00eca684d39b7. See verify.py and test_engine.py.

@@ -1,1 +1,1 @@
-Latest local M14 on cortex/m14-training at bd326d55d44ca5f92cb1921a3dd3231a1af0fd75. No remote or PR. M0–M14 local checkpoints, full release gates outstanding. Next implement m15-optimisers. Recheck physical devices, WebKit and assistive technology.
+Latest local M15 on cortex/m15-optimisers at ea114fb03e13bebb6d897c7ffbc00eca684d39b7. No remote or PR. M0–M15 local checkpoints, full release gates outstanding. Next implement m16-generalisation. Recheck physical devices, WebKit and assistive technology.
