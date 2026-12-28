@@ -80,3 +80,10 @@ for i,j in product(range(2),repeat=2):
     h=np.zeros_like(W)
     h[i,j]=1e-5
     assert abs((objective(W+h)-objective(W-h))/2e-5-grads[0][i]['weights'][j])<1e-5
+from scalar import Value
+x=Value(4)
+y=x.multiply(x)
+z=y.add(y)
+for _ in range(2):
+    z.backward()
+    assert x.grad==16 and len(z.order())==3
