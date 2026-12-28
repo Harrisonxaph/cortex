@@ -13,7 +13,7 @@ function openLesson(){
  if(!id)return
  const lesson=lessons[id-1]
  const saved=state.work?.[id]||{}
- const values=lesson.values.map((v,j)=>Number.isInteger(saved.values?.[j])&&saved.values[j]>=(lesson.min?.[j]??(j<2?0:-6))&&saved.values[j]<=6?saved.values[j]:v)
+ const values=lesson.values.map((v,j)=>Number.isInteger(saved.values?.[j])&&saved.values[j]>=(lesson.min?.[j]??(j<2?0:-6))&&saved.values[j]<=(lesson.choices?.[j]?.length-1||6)?saved.values[j]:v)
  let step=Number.isInteger(saved.step)?saved.step:0
  let clock
  studio.innerHTML=`<h1>${lesson.title}</h1><p>${lesson.story}</p>
@@ -56,6 +56,12 @@ function openLesson(){
  lesson.names.forEach((n,j)=>{
   const label=document.createElement('label')
   label.innerHTML=n+'<input type="range" min="'+(lesson.min?.[j]??(j<2?0:-6))+'" max="6" value="'+values[j]+'"><output>'+values[j]+'</output>'
+  if(lesson.choices?.[j]){
+   label.innerHTML=n+'<select></select><output hidden></output>'
+   const select=label.querySelector('select')
+   lesson.choices[j].forEach((name,i)=>select.add(new Option(name,i)))
+   select.value=values[j]
+  }
   label.oninput=e=>{stop();values[j]=+e.target.value;e.target.nextSibling.textContent=values[j];step=0;render()}
   $('sliders').append(label)
  })

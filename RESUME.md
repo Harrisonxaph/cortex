@@ -1,1 +1,1 @@
-Latest local M2 on cortex/m02-multiple-inputs at 3f5d541a5b45458ae15e0981fe121bc48910b3b1. No remote or PR. M0–M2 local checkpoints, full release gates outstanding. Next implement m03-activations. Recheck physical devices, WebKit and assistive technology.
+Latest local M3 on cortex/m03-activations at 0ec46987b466ebf65a9bccb02815cacaa96e20d7. No remote or PR. M0–M3 local checkpoints, full release gates outstanding. Next implement m04-brain-builder. Recheck physical devices, WebKit and assistive technology.
