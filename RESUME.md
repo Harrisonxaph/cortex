@@ -1,1 +1,1 @@
-Latest local M18 on cortex/m18-architecture at 5caa8a2c23eb62292c20209cc523a798a4dba13d. No remote or PR. M0–M18 local checkpoints, full release gates outstanding. Next implement m19-framework. Recheck physical devices, WebKit and assistive technology.
+Latest local M19 on cortex/m19-framework at 925ff63f1bb61e26680071a407e6fd51d8f23b62. No remote or PR. M0–M19 local checkpoints, full release gates outstanding. Next implement m20-qualification. Recheck physical devices, WebKit and assistive technology.
