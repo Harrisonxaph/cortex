@@ -237,4 +237,29 @@ lesson('016 · Generalisation laboratory',runtime,
 for run in records[-1]['runs']:
     epoch,train,best,last=map(float,run['frames'][-1]['output'].split())
     assert 1<=epoch<=100 and 0<=best<=last
+def architecture(width,depth,residual,norm):
+    return [
+        ('import torch\nfrom torch import nn','Load the tensor and layer tools.'),
+        ('torch.manual_seed(12)\nx = torch.tensor([[2., 1.]])','Use the same seed and one pair of readings for each design.'),
+        (f'width = {width}\ndepth = {depth}','Set units per hidden layer and number of hidden layers.'),
+        ('layers = [nn.Linear(2, width), nn.ReLU()]','Start a list with an input transformation followed by a bend.'),
+        ('for i in range(depth - 1):\n    layers.extend([nn.Linear(width, width), nn.ReLU()])','For each additional hidden layer, extend adds both objects to the list in order.'),
+        ('layers.append(nn.Linear(width, 2))\nmodel = nn.Sequential(*layers)','Return to two features. Here * unpacks the list into separate arguments.'),
+        ('raw = model(x)','Compute the learned branch. These are initial responses before training.'),
+        ('result = raw'+(' + x' if residual else ''),'Add the original input for a residual route.' if residual else 'Keep only the transformed signal.'),
+        ('output = '+('nn.LayerNorm(2, elementwise_affine=False)(result)' if norm else 'result'),'Centre the pair and divide by the square root of variance plus a small constant. No learned scale or offset here.' if norm else 'Keep the scale unchanged.'),
+        ('count = sum(p.numel() for p in model.parameters())','numel counts numbers in each tensor. The expression inside sum produces one count at a time.'),
+        ('products = 4 * width + (depth - 1) * width ** 2\nprint(count, products, output)','Count dense weight products for one example. Exclude bias additions, activation, skip and normalisation operations.')]
+lesson('018 · Architecture laboratory',runtime,
+       'A navigation system reads two sensors and returns two corrections. With one hidden layer of three units, count 2 × 3 + 3 = 9 numbers entering it and 3 × 2 + 2 = 8 leaving it. That makes 17 trainable numbers and 12 dense multiplications.',
+       [['Width and depth','A wider layer computes more features side by side. Another layer transforms those features again. A width-to-width transformation adds width squared weights and one bias per unit.'],
+        ['Residual route','For input [2, 1] and correction [1, −1], add matching entries to get [3, 0]. Shapes must match here. A skip supplies a direct gradient route.'],
+        ['Normalisation','For [3, 1] subtract mean 2 and divide by approximately 1 to get about [1, −1]. LayerNorm operates across features of each example. It does not guarantee improved accuracy.']],
+       [(name,architecture(*args)) for name,args in [('Base',(3,1,False,False)),('Wide',(6,1,False,False)),('Deep',(3,3,False,False)),('Skip',(3,1,True,False)),('Normalise',(3,1,True,True))]],
+       'Count a width-four, depth-two model. Repair a skip that tries to add a four-entry hidden vector directly to two inputs.',
+       'Project back to two entries before adding.',
+       '12 + 20 + 10 = 42 parameters. Use output = model(x) + x after projection.')
+for run in records[-1]['runs']:
+    mem=run['frames'][-1]['memory']
+    assert int(mem['count'])==int(mem['products'])+int(mem['width'])*int(mem['depth'])+2
 Path('recordings.js').write_text('const recordings = '+json.dumps(records,ensure_ascii=False)+'\n')

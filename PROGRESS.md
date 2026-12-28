@@ -18,3 +18,4 @@ M14 Train a CPU model with DataLoader and verify held-out evaluation and restora
 M15 Compare optimisation trajectories and verify fifty parameter steps with Torch. Local checkpoint ea114fb03e13bebb6d897c7ffbc00eca684d39b7. See verify.py and test_engine.py.
 M16 Compare five generalisation experiments with restored validation checkpoints. Local checkpoint fb9a58d956268c6704d28c6f99c7c73120c41858. See verify.py and test_engine.py.
 M17 Test sixteen fault and repair pairs with local diagnosis notes. Local checkpoint b0d912ff211eaf797d6f049137b10ce34ea7aeb5. See verify.py and test_engine.py.
+M18 Count parameters and compare five controlled architecture variants. Local checkpoint 5caa8a2c23eb62292c20209cc523a798a4dba13d. See verify.py and test_engine.py.

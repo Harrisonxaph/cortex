@@ -157,3 +157,9 @@ with sync_playwright() as p:
         assert 'Correct' in page.inner_text('#statusText'), (i,page.inner_text('#statusText'))
     page.evaluate('scrollTo(0,0)')
     page.screenshot(path='/tmp/sample.png')
+    page.select_option('#menu','17')
+    for _ in range(10):
+        page.click('#advance')
+    assert '17 12' in page.inner_text('#printed'),page.inner_text('#printed')
+    page.locator('#program').scroll_into_view_if_needed()
+    page.screenshot(path='/tmp/sample.png')
