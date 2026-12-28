@@ -9,6 +9,8 @@ from scalar import Value
 records = []
 def describe(value):
     import types
+    if "torch" in globals() and isinstance(value,(torch.utils.data.DataLoader,torch.utils.data.Dataset)):
+        return type(value).__name__+" length "+str(len(value))
     if isinstance(value,types.ModuleType):
         return value.__name__+" (module)"
     if isinstance(value,type):
@@ -159,4 +161,43 @@ for x in [5,-2,0]:
         exec(code,scope)
     assert scope['output'].item()==max(0,2*x+1)
     assert sum(p.numel() for p in scope['model'].parameters())==2
+loop="""model.train()
+for epoch in range(epochs):
+    for inputs, targets in loader:
+        opt.zero_grad()
+        predictions = model(inputs)
+        loss = (predictions - targets).square().mean()
+        loss.backward()
+        opt.step()
+        history.append(loss.item())"""
+def pipeline(epochs,batch):
+    return [
+        ('import torch\nfrom torch.utils.data import TensorDataset, DataLoader','Import PyTorch and two data helpers. A Dataset supplies examples by index. A DataLoader groups examples into batches.'),
+        ('x = torch.tensor([[1.], [2.], [3.], [4.]])\ndata = TensorDataset(x, 2 * x)','Pair each input with twice its value. These four examples are the only training rows.'),
+        (f'loader = DataLoader(data, batch_size={batch}, shuffle=False)','Read in fixed order so runs are comparable. One pass through all batches is one epoch.'),
+        ('model = torch.nn.Linear(1, 1, bias=False)\nwith torch.no_grad():\n    model.weight.fill_(1.)','Create one weight without a bias. Set it to 1 before training.'),
+        ('opt = torch.optim.SGD(model.parameters(), lr=0.05)','Give the optimiser the model parameters. lr sets the learning rate.'),
+        (f'epochs = {epochs}\nhistory = []','Store the number of passes. Start an empty list for the batch losses.'),
+        (loop,'Run the loop. Expand the loop notes for each instruction. history records each loss before the corresponding update.'),
+        ('checkpoint = model.weight.detach().clone()','Save an independent copy of the only parameter. This optimiser has no momentum state. Larger runs also save optimiser state and progress.'),
+        ('model.eval()\nwith torch.no_grad():\n    validation = (model(torch.tensor([[5.]])) - 10).square().item()','Switch to evaluation behaviour and disable graph recording separately. Use held-out input 5 without updating weights.'),
+        ('with torch.no_grad():\n    model.weight.zero_()\n    model.weight.copy_(checkpoint)','Simulate losing the weight and restore it from the checkpoint.'),
+        ('print(len(history), model.training, validation)','Check batch count, training flag and validation loss. The separate test value 6 stays unused.')]
+lesson('014 · Training pipeline',runtime,
+       'Learn a doubling machine. For the first pair of inputs 1 and 2, predictions are 1 and 2, targets 2 and 4. Mean squared error is (1 + 4) / 2 = 2.5. The gradient is −5, so the first weight becomes 1.25.',
+       [['Loop lines 1–3','train() enables training behaviour. range(epochs) repeats complete passes. The inner for unpacks each batch into inputs and targets. Indentation keeps all updates inside that loop.'],
+        ['Loop lines 4–6','zero_grad removes previous gradients. Calling the model predicts the batch. Subtract, square each difference and take the arithmetic mean. Without averaging, gradient size changes with batch size.'],
+        ['Loop lines 7–9','backward computes gradients. step changes parameters. append stores one Python number extracted by item. Leaving out step would record errors without learning.'],
+        ['Hold out data','Use validation to compare choices. Leave test rows untouched until the design is fixed. eval changes layers such as dropout. It does not by itself disable gradients.']],
+       [('One epoch',pipeline(1,2)),('Three epochs',pipeline(3,2)),('Full batch',pipeline(3,4))],
+       'Write the inner training loop for an engine speed predictor. Diagnose unchanged weights despite nonzero gradients.',
+       'Check the instruction immediately after backward.',
+       loop)
+for epochs,batch in [(1,2),(3,2),(3,4)]:
+    scope={}
+    for code,_ in pipeline(epochs,batch)[:-1]:
+        exec(code,scope)
+    assert len(scope['history'])==epochs*4//batch
+    assert torch.equal(scope['model'].weight,scope['checkpoint'])
+    assert not scope['model'].training and scope['validation']<25
 Path('recordings.js').write_text('const recordings = '+json.dumps(records,ensure_ascii=False)+'\n')

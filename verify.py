@@ -130,3 +130,9 @@ with sync_playwright() as p:
     assert '11.0' in page.inner_text('#printed'),page.inner_text('#printed')
     page.locator('#program').scroll_into_view_if_needed()
     page.screenshot(path='/tmp/sample.png')
+    page.select_option('#menu','13')
+    for _ in range(10):
+        page.click('#advance')
+    assert '2 False' in page.inner_text('#printed'),page.inner_text('#printed')
+    page.locator('#program').scroll_into_view_if_needed()
+    page.screenshot(path='/tmp/sample.png')
