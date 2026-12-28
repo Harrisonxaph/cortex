@@ -1,6 +1,6 @@
 # Required merge order
 
-No actual PR numbers or URLs. Rows through 7 exist locally. M0–M1 local implementation tested at e3d021b690e3e3e8c5d087e635339e7da39474e1. Device and accessibility review outstanding. See RESUME for gaps. Other rows unstarted and unverified.
+No actual PR numbers or URLs. Rows through 8 exist locally. M0–M1 local implementation tested at e3d021b690e3e3e8c5d087e635339e7da39474e1. Device and accessibility review outstanding. See RESUME for gaps. Other rows unstarted and unverified.
 
 1. M0–M1 cortex/m01-foundation → main
 2. M2 cortex/m02-multiple-inputs → cortex/m01-foundation
@@ -28,3 +28,4 @@ M4 local implementation 55419760d2caad4f108aaed8b78cec127f6f4bcb · Build and in
 M5 local implementation 848d2583aefa007581a136917d3aae293b74a78e · Compare absolute and squared errors and preserve lesson order. Python and Chromium checks passed. Visual review via emulation. Physical and assistive technology review outstanding. No GitHub PR.
 M6 local implementation 869b0300f2d69898c85f1613afe30549943b0bfc · Step through squared-error updates and compare five learning rates. Python and Chromium checks passed. Visual review via emulation. Physical and assistive technology review outstanding. No GitHub PR.
 M7 local implementation e47b14580fb98e488134e20fd97b331d798d280e · Compare secant and tangent slopes and verify shrinking steps. Python and Chromium checks passed. Visual review via emulation. Physical and assistive technology review outstanding. No GitHub PR.
+M8 local implementation 7c7ed4d4573108d861a209f73e31e21f7f5ec170 · Trace shared paths and check dense backpropagation with finite differences and PyTorch. Python and Chromium checks passed. Visual review via emulation. Physical and assistive technology review outstanding. No GitHub PR.

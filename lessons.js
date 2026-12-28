@@ -194,3 +194,32 @@ lessons.push({
  challenge:'A robot pays cost = speed². Write an assignment for the exact slope using speed and store it in slope.',
  hint:'Double the input, without squaring it.',check:s=>/^slope=(2\*speed|speed\*2)$/.test(s.replace(/ /g,''))?'':'Use slope on the left and multiply speed by two.'
 })
+
+function reverse([a,b]){
+ return calculation([
+  ['a = '+a,a,'Store the number of packs. Treat both inputs as continuous for this calculation.'],
+  ['b = '+b,b,'Store the value per pack. Hold it fixed when studying a.'],
+  ['c = a * b',a*b,'The product depends on both inputs. Its local slope for a is b and its slope for b is a.'],
+  ['d = c + a',a*b+a,'Add the bonus. There are two routes from a to d. Now walk backwards.'],
+  ['grad_d = 1',1,'A one-unit change in d gives a one-unit change in itself. Start the reverse pass with 1.'],
+  ['grad_c = grad_d * 1',1,'Adding c passes its change through unchanged. Multiply the incoming slope by this local slope of 1.'],
+  ['grad_a = grad_d * 1',1,'First count the direct path through the bonus. This is only part of the answer.'],
+  ['grad_b = grad_c * a',a,'A change in b is multiplied by a on its way to c. Multiply along the path.'],
+  ['grad_a = grad_a + grad_c * b',1+b,'Add the product path to the direct contribution. Overwriting would lose the bonus.'],
+  ['print(grad_a)',1+b,'The printed value measures the effect of a on d, holding b fixed.']
+ ])
+}
+lessons.push({
+ title:'008 · Backpropagation',names:['Packs a','Points b'],values:[2,3],min:[0,0],build:reverse,
+ story:'Two supply packs earn three points each plus a bonus of one per pack. The total is 2 × 3 + 2 = 8. One more pack gives 4 more points. Trace the two routes that explain why. The chain rule multiplies slopes along a route. Add the results where routes meet. Backpropagation applies that rule from result to inputs.',
+ diagram([a,b],f){
+  const back=f.line>=4
+  const labels=back?['a '+(f.line>=8?1+b:f.line>=6?'1*':'?'),'b '+(f.line>=7?a:'?'),'c '+(f.line>=5?1:'?'),'d 1']:['a '+a,'b '+b,'c '+a*b,'d '+(a*b+a)]
+  return '<path d="M50 35L180 104H310L50 35M50 110L180 104" fill="none" stroke="#ae91ff" stroke-width="3"/>'+[[50,35],[50,110],[180,104],[310,104]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="32" fill="#10192a" stroke="${back?'#ffc56b':'#64e3dc'}"/><text fill="currentColor" x="${x}" y="${y+6}" text-anchor="middle">${labels[i]}</text>`).join('')
+ },
+ reading:([a,b],f)=>f.line<4?'Forward values · a × b = '+a*b+' · c + a = '+(a*b+a):'Reverse slopes from d to c, b and a. ? means pending, * means partial. '+f.why,
+ repair:'A teammate calculates only grad_c * b for a. At a = 2 and b = 3 what is the corrected gradient?',
+ fix:s=>s.trim()==='4',reason:'The missing direct path contributes 1.',
+ challenge:'A game doubles the bonus so d = c + 2 * a. Write grad_a using grad_c and b. Assume grad_d is one.',
+ hint:'Replace the direct slope 1 with 2.',check:s=>s.replace(/ /g,'')==='grad_a=2+grad_c*b'?'':'Place the direct contribution first, then add the product path.'
+})
