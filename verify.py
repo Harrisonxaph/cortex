@@ -90,3 +90,7 @@ with sync_playwright() as p:
     assert 'Weight -110' in page.inner_text('#current')
     page.evaluate('scrollTo(0,0)')
     page.screenshot(path='/tmp/training.png')
+    page.select_option('#menu','6')
+    page.locator('#sliders select').select_option('4')
+    assert 'estimate 4.001' in page.inner_text('#reading')
+    page.screenshot(path='/tmp/slope.png')

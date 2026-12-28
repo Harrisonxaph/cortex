@@ -1,1 +1,1 @@
-Latest local M6 on cortex/m06-gradient-descent at 869b0300f2d69898c85f1613afe30549943b0bfc. No remote or PR. M0–M6 local checkpoints, full release gates outstanding. Next implement m07-calculus. Recheck physical devices, WebKit and assistive technology.
+Latest local M7 on cortex/m07-calculus at e47b14580fb98e488134e20fd97b331d798d280e. No remote or PR. M0–M7 local checkpoints, full release gates outstanding. Next implement m08-backpropagation. Recheck physical devices, WebKit and assistive technology.

@@ -7,3 +7,4 @@ M3 Trace activation calls and compare four response curves. Local checkpoint 0ec
 M4 Build and inspect small dense networks verified against NumPy. Local checkpoint 55419760d2caad4f108aaed8b78cec127f6f4bcb. See verify.py and test_engine.py.
 M5 Compare absolute and squared errors and preserve lesson order. Local checkpoint 848d2583aefa007581a136917d3aae293b74a78e. See verify.py and test_engine.py.
 M6 Step through squared-error updates and compare five learning rates. Local checkpoint 869b0300f2d69898c85f1613afe30549943b0bfc. See verify.py and test_engine.py.
+M7 Compare secant and tangent slopes and verify shrinking steps. Local checkpoint e47b14580fb98e488134e20fd97b331d798d280e. See verify.py and test_engine.py.
