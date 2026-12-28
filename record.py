@@ -200,4 +200,41 @@ for epochs,batch in [(1,2),(3,2),(3,4)]:
     assert len(scope['history'])==epochs*4//batch
     assert torch.equal(scope['model'].weight,scope['checkpoint'])
     assert not scope['model'].training and scope['validation']<25
+general_loop="""for epoch in range(100):
+    model.train()
+    opt.zero_grad()
+    loss = (model(x) - y).square().mean()
+    loss.backward()
+    opt.step()
+    model.eval()
+    with torch.no_grad():
+        score = (model(valid) - valid.square()).square().mean().item()
+    if score < best:
+        best = score
+        stop = epoch + 1
+        checkpoint = deepcopy(model.state_dict())"""
+def general(n,width,drop,decay):
+    return [
+        ('import torch\nfrom copy import deepcopy\nfrom torch import nn','Import neural layers and a copying tool that keeps the best model separate from later changes.'),
+        ('torch.manual_seed(11)\nx = torch.linspace(-1, 1, '+str(n)+').reshape(-1, 1)','Fix the random sequence. Space training inputs evenly. The −1 in reshape asks for the row count to be inferred.'),
+        ('y = x.square() + 0.15 * torch.randn_like(x)','Add simulated measurement noise. randn_like produces a matching array of standard normal draws.'),
+        ('valid = torch.tensor([[-.83], [-.37], [.13], [.57], [.89]])','Keep these five clean readings separate for choosing a checkpoint. Reserve −0.71 and 0.43 for a future test.'),
+        (f'model = nn.Sequential(nn.Linear(1, {width}), nn.ReLU(), nn.Dropout({drop}), nn.Linear({width}, 1))','Width determines how many hidden responses are available. Dropout randomly zeros a fraction while training and rescales survivors. It switches off for evaluation.'),
+        (f'opt = torch.optim.AdamW(model.parameters(), lr=0.03, weight_decay={decay})','Set weight decay. A positive value shrinks parameters during each step.'),
+        ('best = float("inf")','Quotation marks surround text. Convert infinity to a number so the first finite score beats it.'),
+        (general_loop,'Track validation after each update. Expand the notes to see why the best epoch may come before the last.'),
+        ('final_score = score\nmodel.load_state_dict(checkpoint)','Remember the last score and restore the best validation parameters. This simulates choosing an earlier stopping point retrospectively.'),
+        ('with torch.no_grad():\n    train = (model(x) - y).square().mean().item()\nprint(stop, train, best, final_score)','Measure training error without dropout. Print the selected epoch, training loss, selected validation loss and last validation loss.')]
+lesson('016 · Generalisation laboratory',runtime,
+       'Fit noisy altitude measurements to a curved path. At 0.5 the clean height is 0.25. A sensor might report 0.4. Copying that noise exactly can hurt a later prediction. Compare models on the same validation positions.',
+       [['Diagnose the gap','High error on both sets suggests underfitting. Falling training error while validation worsens suggests overfitting. Noise differs between these training and validation targets, so a gap alone is inconclusive.'],
+        ['Loop guide','Repeat 100 times. Enable training, clear old gradients, average squared errors, differentiate and update. Switch to evaluation and turn recording off before measuring validation. if checks for a smaller score. Save it, convert zero-based epoch to a count and copy the model state.'],
+        ['Controlled comparison','Change one setting relative to Wide. Changing sample count also changes the generated noise and initial random sequence. Repeat with more seeds before drawing conclusions. A real early stopping rule can halt after several unimproved epochs.']],
+       [(name,general(*args)) for name,args in [('Wide',(7,16,0.,0.)),('Narrow',(7,1,0.,0.)),('Dropout',(7,16,.2,0.)),('Decay',(7,16,0.,.1)),('More data',(31,16,0.,0.))]],
+       'Write the validation block for a sensor model. Fix fluctuating dropout predictions and keep test rows out of model selection.',
+       'Disable dropout and turn off gradient tracking separately.',
+       'model.eval()\nwith torch.no_grad():\n    score = (model(valid) - valid.square()).square().mean()')
+for run in records[-1]['runs']:
+    epoch,train,best,last=map(float,run['frames'][-1]['output'].split())
+    assert 1<=epoch<=100 and 0<=best<=last
 Path('recordings.js').write_text('const recordings = '+json.dumps(records,ensure_ascii=False)+'\n')

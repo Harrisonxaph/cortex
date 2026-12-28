@@ -141,3 +141,9 @@ with sync_playwright() as p:
     assert 'Weight 1.1' in page.inner_text('#slice')
     page.evaluate('scrollTo(0,0)')
     page.screenshot(path='/tmp/sample.png')
+    page.select_option('#menu','15')
+    for _ in range(9):
+        page.click('#advance')
+    assert '0.' in page.inner_text('#printed'),page.inner_text('#printed')
+    page.locator('#program').scroll_into_view_if_needed()
+    page.screenshot(path='/tmp/sample.png')

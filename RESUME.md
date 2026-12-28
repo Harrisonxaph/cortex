@@ -1,1 +1,1 @@
-Latest local M15 on cortex/m15-optimisers at ea114fb03e13bebb6d897c7ffbc00eca684d39b7. No remote or PR. M0–M15 local checkpoints, full release gates outstanding. Next implement m16-generalisation. Recheck physical devices, WebKit and assistive technology.
+Latest local M16 on cortex/m16-generalisation at fb9a58d956268c6704d28c6f99c7c73120c41858. No remote or PR. M0–M16 local checkpoints, full release gates outstanding. Next implement m17-diagnostics. Recheck physical devices, WebKit and assistive technology.
