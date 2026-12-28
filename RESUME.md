@@ -1,1 +1,1 @@
-Latest local M9 on cortex/m09-autodiff at 06a61df108e93b4c5ccf43ee5ad0185c3be07f27. No remote or PR. M0–M9 local checkpoints, full release gates outstanding. Next implement m10-numpy. Recheck physical devices, WebKit and assistive technology.
+Latest local M10 on cortex/m10-numpy at 1fe767606c81c303866af76acd95da27bb9a3394. No remote or PR. M0–M10 local checkpoints, full release gates outstanding. Next implement m11-tensors. Recheck physical devices, WebKit and assistive technology.
