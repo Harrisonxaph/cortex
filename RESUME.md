@@ -1,1 +1,1 @@
-Latest local M11 on cortex/m11-tensors at 429d98fe403708dd2dea9cd5210d047a81e6e745. No remote or PR. M0–M11 local checkpoints, full release gates outstanding. Next implement m12-autograd. Recheck physical devices, WebKit and assistive technology.
+Latest local M12 on cortex/m12-autograd at 22ccf8caa0bf19be48cc6ecd7b4840a50b015a5d. No remote or PR. M0–M12 local checkpoints, full release gates outstanding. Next implement m13-pytorch-models. Recheck physical devices, WebKit and assistive technology.

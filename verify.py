@@ -118,3 +118,9 @@ with sync_playwright() as p:
     assert '5., 3.' in page.inner_text('#printed'),page.inner_text('#printed')
     page.locator('#program').scroll_into_view_if_needed()
     page.screenshot(path='/tmp/sample.png')
+    page.select_option('#menu','11')
+    for _ in range(10):
+        page.click('#advance')
+    assert 'tensor(6.) tensor(12.) None False' in page.inner_text('#printed'),page.inner_text('#printed')
+    page.locator('#program').scroll_into_view_if_needed()
+    page.screenshot(path='/tmp/sample.png')
