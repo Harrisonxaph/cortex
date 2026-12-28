@@ -1,1 +1,1 @@
-Latest local M3 on cortex/m03-activations at 0ec46987b466ebf65a9bccb02815cacaa96e20d7. No remote or PR. M0–M3 local checkpoints, full release gates outstanding. Next implement m04-brain-builder. Recheck physical devices, WebKit and assistive technology.
+Latest local M4 on cortex/m04-brain-builder at 55419760d2caad4f108aaed8b78cec127f6f4bcb. No remote or PR. M0–M4 local checkpoints, full release gates outstanding. Next implement m05-loss-functions. Recheck physical devices, WebKit and assistive technology.

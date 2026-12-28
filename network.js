@@ -1,0 +1,135 @@
+function layer(size,width,rule){
+ return Array.from({length:size},(_,j)=>({
+  weights:Array.from({length:width},(_,k)=>j===k?1:-0.5),
+  enabled:Array(width).fill(true),bias:0,rule,on:true
+ }))
+}
+function fresh(){
+ return {inputs:[2,1],layers:[layer(2,2,1),layer(1,2,0)]}
+}
+function forward(model,x=model.inputs){
+ return model.layers.map(row=>{
+  const nodes=row.map(n=>{
+   if(x.length!==n.weights.length)throw Error('Match one weight to each input.')
+   const products=x.map((v,k)=>n.enabled[k]?v*n.weights[k]:0)
+   const sum=products.reduce((a,b)=>a+b,n.bias)
+   return {x,products,sum,y:n.on?functions[n.rule].fn(sum):0}
+  })
+  x=nodes.map(n=>n.y)
+  return nodes
+ })
+}
+function builder(){
+ studio.innerHTML=`<h1>004 · Brain builder</h1>
+ <p>Two rover sensors report 2 and 1. A detector multiplies each reading by its own weight, then adds a bias. The first detector starts at 2 × 1 + 1 × (−0.5) + 0 = 1.5. ReLU keeps 1.5. A layer runs several detectors on the same readings. A hidden layer feeds another layer instead of reporting the final answer.</p>
+ <main><article><small>FORWARD PASS · LIVE JAVASCRIPT</small>
+ <svg id="map" viewBox="0 0 400 220" aria-label="Network, with equivalent controls below"></svg>
+ <p>Read left to right. Violet width grows with absolute weight. Dashed grey means off. Lines show structure, including zero contributions. Tap a circle or choose a unit below.</p>
+ <div id="sensors"></div>
+ <button id="deeper">Add hidden layer</button> <button id="shallower">Remove hidden layer</button> <button id="outputs">Toggle 1 / 2 outputs</button> <button id="clearModel">Reset model</button>
+ <p id="report" aria-live="polite"></p></article>
+ <section><label>Inspect<select id="unit"></select></label>
+ <div id="parameters"></div><aside id="details"></aside><pre id="neuronCode"></pre></section></main>
+ <section><h2>Python workshop · layers</h2><pre>def detector(x, w):
+    return x[0] * w[0] + x[1] * w[1]
+
+weights = [[1, -0.5], [-0.5, 1]]
+readings = [2, 1]
+for row in weights:
+    print(detector(readings, row))</pre>
+ <p>1. Define a function with two parameters, the readings and one row of weights. The comma separates them.</p>
+ <p>2. Return the sum of paired products. Here we leave out bias and activation to see the raw scores.</p>
+ <p>3. Put two lists inside one outer list. Each inner list describes one detector. weights[1][0] selects the second detector’s first weight, −0.5.</p>
+ <p>4. Store both sensor values. Changing these affects every detector in the first layer.</p>
+ <p>5. The loop takes one whole row at a time. First row [1, −0.5] gives 1.5, second row [−0.5, 1] gives 0.</p>
+ <p>6. The inner call computes each score before print displays it. One reusable function keeps the rule consistent.</p>
+ <details><summary>Why add a bend?</summary>Two straight rules, first 2x + 1 then 3 times the result plus 4, combine into 6x + 7. In general a(wx + b) + c = (aw)x + (ab + c). The letters a and w are multipliers, b and c are offsets. This remains a straight rule with an offset, called affine. A ReLU between the two can change the slope. Try switching both hidden units to Linear.</details>
+ <h2>Repair and transfer</h2><p>Disable the first hidden detector. Why did output 1 fall to zero in the starting model? Restore the detector and confirm 1.5. Then write a detector for a goalkeeper with two saves and one miss. Give saves weight 3 and misses −2.</p>
+ <textarea id="keeper" aria-label="Goalkeeper detector" rows="5"></textarea>
+ <details><summary>Check after writing</summary>Call detector([2, 1], [3, -2]). Expect 2 × 3 + 1 × (−2) = 4. A disabled unit contributes zero regardless of its incoming weights.</details></section>`
+ let model=state.model||fresh(),l=0,j=0
+ const select=$('unit')
+ function slider(root,name,obj,key){
+  const label=document.createElement('label')
+  label.innerHTML=name+'<input type="range" min="-4" max="4" step="0.5"><output></output>'
+  const input=label.querySelector('input')
+  input.value=obj[key]
+  input.nextSibling.textContent=obj[key]
+  input.oninput=()=>{obj[key]=+input.value;input.nextSibling.textContent=input.value;drawModel()}
+  root.append(label)
+ }
+ function toggle(root,name,obj,key){
+  const label=document.createElement('label')
+  const input=document.createElement('input')
+  input.type='checkbox';input.checked=obj[key]
+  input.onchange=()=>{obj[key]=input.checked;drawModel()}
+  label.append(input,name);root.append(label)
+ }
+ function configure(){
+  const root=$('parameters'),n=model.layers[l][j]
+  root.replaceChildren()
+  toggle(root,'Unit active',n,'on')
+  n.weights.forEach((w,k)=>{
+   slider(root,'Weight '+(k+1),n.weights,k)
+   toggle(root,'Connection '+(k+1)+' active',n.enabled,k)
+  })
+  slider(root,'Bias',n,'bias')
+  const rules=document.createElement('select')
+  rules.setAttribute('aria-label','Activation')
+  functions.forEach((f,i)=>rules.add(new Option(f.name,i)))
+  rules.value=n.rule
+  rules.onchange=()=>{n.rule=+rules.value;drawModel()}
+  root.append(rules)
+  drawModel()
+ }
+ function drawModel(){
+  const rows=forward(model)
+  const cols=[model.inputs,...rows.map(row=>row.map(d=>d.y))]
+  const X=i=>40+i*320/rows.length
+  const Y=(i,k)=>cols[i].length===1?110:55+110*k
+  let edges='',nodes=''
+  cols.forEach((col,i)=>col.forEach((v,k)=>{
+   const n=i?model.layers[i-1][k]:null
+   n?.weights.forEach((w,h)=>{
+    const active=n.on&&n.enabled[h]&&(i===1||model.layers[i-2][h].on)
+    edges+=`<line x1="${X(i-1)}" y1="${Y(i-1,h)}" x2="${X(i)}" y2="${Y(i,k)}" stroke="${active?'#ab8afc':'#798397'}" stroke-width="${active?1+Math.abs(w):2}" stroke-dasharray="${active?'none':'5 6'}"/>`
+   })
+   nodes+=`<g data-unit="${i-1},${k}" transform="translate(${X(i)} ${Y(i,k)})"><circle r="32" fill="#10192a" stroke="${l===i-1&&j===k?'#ffc15c':'#63ede4'}" stroke-width="3"/><text fill="currentColor" text-anchor="middle" y="5" style="font-size:14px">${n&&!n.on?'off':+v.toPrecision(3)}</text></g>`
+  }))
+  $('map').innerHTML=edges+nodes
+  const n=model.layers[l][j],d=rows[l][j]
+  const terms=d.x.map((v,k)=>fmt(v)+' × '+(n.enabled[k]?n.weights[k]:'0 (off)')+' = '+fmt(d.products[k]))
+  $('details').textContent=terms.join(' · ')+' · With bias '+n.bias+' the sum is '+fmt(d.sum)+'. '+(n.on?functions[n.rule].name:'Disabled')+' → '+fmt(d.y)
+  $('neuronCode').textContent='import math\ninputs = ['+d.x.map(fmt)+']\nw = ['+n.weights.map((v,k)=>n.enabled[k]?v:0)+']\nx = inputs[0]*w[0] + inputs[1]*w[1] + '+n.bias+'\noutput = '+(n.on?functions[n.rule].formula:'0')
+  $('report').textContent='Layer outputs (rounded) — '+rows.map(row=>row.map(d=>fmt(d.y)).join(', ')).join(' → ')
+  state.model=model;save()
+ }
+ function rebuild(){
+  l=j=0
+  select.replaceChildren()
+  model.layers.forEach((row,i)=>row.forEach((n,k)=>select.add(new Option('Layer '+(i+1)+' · Unit '+(k+1),i+','+k))))
+  $('sensors').replaceChildren()
+  model.inputs.forEach((v,i)=>slider($('sensors'),'Sensor '+(i+1),model.inputs,i))
+  $('deeper').disabled=model.layers.length>=4
+  $('shallower').disabled=model.layers.length===1
+  configure()
+ }
+ select.onchange=()=>{[l,j]=select.value.split(',').map(Number);configure()}
+ $('map').onclick=e=>{
+  const key=e.target.closest('g')?.dataset.unit
+  if(key&&!key.startsWith('-')){select.value=key;select.onchange()}
+ }
+ $('deeper').onclick=()=>{model.layers.splice(-1,0,layer(2,2,1));rebuild()}
+ $('shallower').onclick=()=>{model.layers.splice(-2,1);rebuild()}
+ $('outputs').onclick=()=>{
+  const out=model.layers.at(-1)
+  if(out.length===1)out.push(layer(2,2,0)[1])
+  else out.pop()
+  rebuild()
+ }
+ $('clearModel').onclick=()=>{model=fresh();rebuild()}
+ $('keeper').value=state.keeper||''
+ $('keeper').oninput=e=>{state.keeper=e.target.value;save()}
+ rebuild()
+}
+lessons.push({title:'004 · Brain builder',open:builder})

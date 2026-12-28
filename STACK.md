@@ -1,6 +1,6 @@
 # Required merge order
 
-No actual PR numbers or URLs. Rows through 3 exist locally. M0–M1 local implementation tested at e3d021b690e3e3e8c5d087e635339e7da39474e1. Device and accessibility review outstanding. See RESUME for gaps. Other rows unstarted and unverified.
+No actual PR numbers or URLs. Rows through 4 exist locally. M0–M1 local implementation tested at e3d021b690e3e3e8c5d087e635339e7da39474e1. Device and accessibility review outstanding. See RESUME for gaps. Other rows unstarted and unverified.
 
 1. M0–M1 cortex/m01-foundation → main
 2. M2 cortex/m02-multiple-inputs → cortex/m01-foundation
@@ -24,3 +24,4 @@ No actual PR numbers or URLs. Rows through 3 exist locally. M0–M1 local implem
 20. M20 cortex/m20-qualification → cortex/m19-framework
 M2 local implementation 3f5d541a5b45458ae15e0981fe121bc48910b3b1 · Trace list indexing and paired products in a reusable player. Python and Chromium checks passed. Visual review via emulation. Physical and assistive technology review outstanding. No GitHub PR.
 M3 local implementation 0ec46987b466ebf65a9bccb02815cacaa96e20d7 · Trace activation calls and compare four response curves. Python and Chromium checks passed. Visual review via emulation. Physical and assistive technology review outstanding. No GitHub PR.
+M4 local implementation 55419760d2caad4f108aaed8b78cec127f6f4bcb · Build and inspect small dense networks verified against NumPy. Python and Chromium checks passed. Visual review via emulation. Physical and assistive technology review outstanding. No GitHub PR.

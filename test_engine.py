@@ -38,3 +38,14 @@ for t in range(4):
         exec('\n'.join(sample['lines']),{'print':out.append})
         assert abs(out[0]-float(sample['frames'][-1]['printed']))<=0.000005
 print('20 activation traces passed at display precision')
+import numpy as np
+net=open('network.js').read()
+results=lesson_result('(()=>{'+net+'''
+const model=fresh()
+model.layers[1]=layer(2,2,0)
+return [-2,0,1,3].map(v=>forward(model,[v,1]).at(-1).map(n=>n.y))
+})()''')
+W=np.array([[1,-0.5],[-0.5,1]])
+X=np.array([[-2,1],[0,1],[1,1],[3,1]])
+np.testing.assert_allclose(results,np.maximum(X@W.T,0)@W.T,rtol=1e-7,atol=1e-9)
+print('NumPy multilayer reference passed')

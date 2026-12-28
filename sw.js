@@ -1,5 +1,5 @@
-const cacheName='cortex-001-v5'
-self.oninstall=e=>e.waitUntil(caches.open(cacheName).then(c=>c.addAll(['./','index.html','lab.js','engine.js','lessons.js','player.js'])))
+const cacheName='cortex-001-v6'
+self.oninstall=e=>e.waitUntil(caches.open(cacheName).then(c=>c.addAll(['./','index.html','lab.js','engine.js','lessons.js','player.js','network.js'])))
 self.onfetch=e=>{
  if(e.request.method==='GET') e.respondWith(caches.open(cacheName).then(async c=>await c.match(e.request)||fetch(e.request)))
 }
