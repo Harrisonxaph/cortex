@@ -13,3 +13,4 @@ M9 Implement scalar graphs and recorded Python workshops. Local checkpoint 06a61
 M10 Compare vectorised NumPy layers with ordinary scalar arithmetic. Local checkpoint 1fe767606c81c303866af76acd95da27bb9a3394. See verify.py and test_engine.py.
 M11 Inspect recorded CPU tensors and compare shapes and indexing. Local checkpoint 429d98fe403708dd2dea9cd5210d047a81e6e745. See verify.py and test_engine.py.
 M12 Replay genuine autograd accumulation reset and detached inference. Local checkpoint 22ccf8caa0bf19be48cc6ecd7b4840a50b015a5d. See verify.py and test_engine.py.
+M13 Teach module setup and verify registered trainable tensors. Local checkpoint 7e8123103ae6a2ed505f403e37879b363d35ffeb. See verify.py and test_engine.py.
