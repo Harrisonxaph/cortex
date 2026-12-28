@@ -78,4 +78,26 @@ for x in [[[2,1],[0,2]],[[1,0]]]:
     for code,_ in numpy_net(x)[:-1]:
         exec(code,scope)
     np.testing.assert_allclose(scope['output'],expected)
+import torch
+runtime='PyTorch '+torch.__version__+' CPU'
+def tensors(row):
+    return [
+        ('import torch','Load PyTorch. This recording uses the CPU.'),
+        ('bias = torch.tensor(1.)','Wrap one floating number. A scalar has zero axes, so its shape is empty.'),
+        (f'v = torch.tensor({row}, dtype=torch.float32)','Build a vector. float32 uses 32 bits per number before bookkeeping.'),
+        ('x = v.reshape(2, 2)','Arrange the same four numbers as two rows of two. Storage may be shared.'),
+        ('first = x[0, 1]','Read row zero, column one. The comma separates axis indices.'),
+        ('shifted = x + bias','Broadcast the scalar over every cell. No need to write four separate additions.'),
+        ('scores = x @ torch.tensor([2., 1.])','Each row becomes twice its first entry plus its second. Two columns match two weights.'),
+        ('print(bias.shape, v.shape, x.shape, x.dtype, scores)','Read the three shapes and type, then check the two scores.')]
+lesson('011 · Tensor playground',runtime,
+       'Arrange four sensor values on a two-by-two grid. A tensor is a container with numbered directions called axes. For row [2, 1], weights [2, 1] give 2 × 2 + 1 × 1 = 5.',
+       [['Plain Python','row = [2, 1] stores a list. score = row[0] * 2 + row[1] reads the first item twice in value and adds the next. The tensor version repeats this operation over all rows.'],
+        ['CPU and GPU','A CPU handles general instructions. A GPU runs many similar calculations together. Copying tensors costs time and memory. Tiny examples often benefit little. Keep operands on the same device.'],
+        ['Rank and dtype','Rank here means number of axes. A matrix has rank two in this sense. A shape counts positions along each axis. dtype chooses how numbers are represented, affecting precision and storage.']],
+       [('Sensors',tensors([2,1,0,3])),('Reversed',tensors([3,0,1,2])),('Signed',tensors([-1,1,2,-3]))],
+       'Repair reshape(3, 2) for four numbers. Create a row matrix with four columns and read its final value.',
+       'Multiply dimensions to get the element count. Positions start at zero.',
+       'grid = v.reshape(1, 4)\nlast = grid[0, 3]')
+assert torch.tensor([2.,1.,0.,3.]).reshape(2,2).tolist()==[[2.,1.],[0.,3.]]
 Path('recordings.js').write_text('const recordings = '+json.dumps(records,ensure_ascii=False)+'\n')
