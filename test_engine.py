@@ -49,3 +49,7 @@ W=np.array([[1,-0.5],[-0.5,1]])
 X=np.array([[-2,1],[0,1],[1,1],[3,1]])
 np.testing.assert_allclose(results,np.maximum(X@W.T,0)@W.T,rtol=1e-7,atol=1e-9)
 print('NumPy multilayer reference passed')
+for example in lesson_result('[[3,1,2,4],[0,0,0,0],[6,1,0,2]].map(errors)'):
+    out=[]
+    exec('\n'.join(example['lines']),{'print':out.append})
+    assert out==[float(example['frames'][-1]['printed'])]

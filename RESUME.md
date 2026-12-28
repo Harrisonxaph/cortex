@@ -1,1 +1,1 @@
-Latest local M4 on cortex/m04-brain-builder at 55419760d2caad4f108aaed8b78cec127f6f4bcb. No remote or PR. M0–M4 local checkpoints, full release gates outstanding. Next implement m05-loss-functions. Recheck physical devices, WebKit and assistive technology.
+Latest local M5 on cortex/m05-loss-functions at 848d2583aefa007581a136917d3aae293b74a78e. No remote or PR. M0–M5 local checkpoints, full release gates outstanding. Next implement m06-gradient-descent. Recheck physical devices, WebKit and assistive technology.

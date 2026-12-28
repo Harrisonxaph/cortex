@@ -1,3 +1,4 @@
+lessons.sort((a,b)=>a.title.localeCompare(b.title))
 const menu=document.querySelector('#menu')
 const first=document.querySelector('#first')
 const studio=document.querySelector('#studio')

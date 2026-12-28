@@ -2,6 +2,7 @@ from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
     browser=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
     page=browser.new_page(has_touch=True,reduced_motion='reduce')
+    page.set_default_timeout(5000)
     page.on('pageerror',lambda e: print(e))
     page.goto('http://127.0.0.1:8061/')
     page.wait_for_selector('#offline:not(:empty)',timeout=4000)
@@ -70,3 +71,8 @@ with sync_playwright() as p:
     assert '1.5, 0 → 1.5, -0.75' in page.inner_text('#report')
     page.evaluate('scrollTo(0,0)')
     page.screenshot(path='/tmp/builder.png')
+    page.select_option('#menu','4')
+    assert 'squared error = 5' in page.inner_text('#reading')
+    page.locator('#sliders input').first.press('ArrowLeft')
+    assert 'squared error = 4.5' in page.inner_text('#reading')
+    page.screenshot(path='/tmp/loss.png')
