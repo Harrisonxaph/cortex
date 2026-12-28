@@ -1,8 +1,9 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Cortex · Neuron Observatory</title>
 <style>
 *{box-sizing:border-box}body{background:#090e19;color:#eaf1ff;font:16px/1.55 system-ui;margin:auto;width:min(94%,1100px);padding:20px 0}header,small,b{color:#63ede4}header{letter-spacing:3px;border-bottom:1px solid #263249;padding-bottom:16px}small{letter-spacing:2px}h1{font-size:clamp(27px,4vw,44px);margin:8px 0;letter-spacing:-1px}p{color:#bdcbe0}article,section{background:#10192a;border:1px solid #273450;border-radius:18px;padding:18px;margin:15px 0;min-width:0}main{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}svg{width:100%;background:radial-gradient(#293550 1px,transparent 1px) 0 0/16px 16px;color:#67f6ef;font:bold 19px monospace}label{display:flex;align-items:center;gap:12px}input,button,select,textarea,summary{min-height:44px;font:inherit;color:inherit}input{min-width:0;flex:1;accent-color:#64e3dc}button,input,textarea,select{background:#1b2941;border:1px solid #405477;border-radius:9px;padding:7px;margin:3px 0}summary,button{cursor:pointer}button:hover,button:focus{border-color:cyan}textarea{width:100%;font:16px monospace}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#080e18;padding:12px;border-radius:10px}mark{background:#553c20;color:#ffda86}output{color:#ffcc74}aside{padding:12px;background:#17243a;border-left:3px solid #9477ff} @media(max-width:800px){main{display:block}}
-</style>
+select{max-width:100%;min-width:0}aside{overflow-wrap:anywhere}</style>
 <header>◈ CORTEX <span style="float:right;font-size:12px">ACADEMY / 10</span></header>
+<label>Lesson <select id="menu"><option value="0">001 · First neuron</option></select></label><div id="first">
 <br><small>001 &nbsp; / &nbsp; NEURON OBSERVATORY</small>
 <h1>Your first artificial neuron</h1>
 <p>A rover travels 5 seconds at 2 metres per second, starting 1 metre ahead. Multiply first for distance (5 × 2 = 10), then add the head start (10 + 1 = 11 metres).</p>
@@ -37,8 +38,9 @@
 <textarea rows="6" id="answer" aria-label="Battery program" spellcheck="false"></textarea>
 <button id="testCode">Test program</button> <button id="hint">Hint</button>
 <p id="review"></p>
+</section></div><div id="studio" hidden></div><section>
 <small>LOCAL PROGRESS</small><p id="levels"></p><details><summary>Evidence and level guide</summary>0 unfamiliar · 1 recognition · 2 understanding · 3 prediction · 4 application · 5 diagnosis · 6 independent implementation · 7 transfer. These guided tasks record at most application. A passing check alone cannot establish independence.<pre id="evidence"></pre></details><p id="log"></p>
 <button id="download">Export JSON</button><label>Restore<input type=file id="upload"></label>
 </section>
 <footer id="offline"></footer>
-<script src="engine.js"></script><script src="lab.js"></script></html>
+<script src="engine.js"></script><script src="lab.js"></script><script src="lessons.js"></script><script src="player.js"></script></html>

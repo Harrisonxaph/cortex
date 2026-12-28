@@ -25,3 +25,10 @@ for bad in [program.replace('bias+','bias*'),program.replace('bias+(weight*input
 assert evaluate("assess('output=2+3*goals',true)")['ok']
 assert not evaluate("assess('output=goals*(3+2)',true)")['ok']
 print('27 Python traces and assessment checks passed')
+def lesson_result(call):
+    return evaluate('(()=>{'+open('lessons.js').read()+'\nreturn '+call+'})()')
+for values,trace in zip(cases,lesson_result(f'{json.dumps(cases)}.map(([x,w,b])=>weighted([x,3,w,-1,b]))'),strict=True):
+    out=[]
+    exec('\n'.join(trace['lines']),{'print':out.append})
+    assert out==[trace['frames'][-1]['printed']]==[values[0]*values[1]-3+values[2]]
+print('27 weighted sums passed')

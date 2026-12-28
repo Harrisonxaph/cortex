@@ -7,6 +7,12 @@ function restore(raw){
     !Array.isArray(s.attempts)||!s.attempts.every(a=>a&&typeof a.kind==='string'&&
       typeof a.value==='string'&&typeof a.ok==='boolean'&&Number.isFinite(a.time)&&Number.isInteger(a.hints))||
     typeof s.answer!=='string'||typeof s.repair!=='string'||!Number.isInteger(s.hints)||s.hints<0)throw Error()
+ if(s.work!==undefined){
+  if(!s.work||typeof s.work!=="object"||Array.isArray(s.work))throw Error()
+  for(const [id,w] of Object.entries(s.work)){
+   if(!/^[1-9][0-9]*$/.test(id)||!w||!Array.isArray(w.values)||!w.values.every(Number.isFinite)||!Number.isInteger(w.step)||typeof w.draft!=="string")throw Error()
+  }
+ }
  return s
 }
 let state=structuredClone(initial)
