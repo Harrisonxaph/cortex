@@ -1,0 +1,24 @@
+# Required merge order
+
+No actual PR numbers or URLs. Only row 01 exists locally. M0–M1 local implementation tested at e3d021b690e3e3e8c5d087e635339e7da39474e1. Device and accessibility review outstanding. See RESUME for gaps. Other rows unstarted and unverified.
+
+1. M0–M1 cortex/m01-foundation → main
+2. M2 cortex/m02-multiple-inputs → cortex/m01-foundation
+3. M3 cortex/m03-activations → cortex/m02-multiple-inputs
+4. M4 cortex/m04-brain-builder → cortex/m03-activations
+5. M5 cortex/m05-loss-functions → cortex/m04-brain-builder
+6. M6 cortex/m06-gradient-descent → cortex/m05-loss-functions
+7. M7 cortex/m07-calculus → cortex/m06-gradient-descent
+8. M8 cortex/m08-backpropagation → cortex/m07-calculus
+9. M9 cortex/m09-autodiff → cortex/m08-backpropagation
+10. M10 cortex/m10-numpy → cortex/m09-autodiff
+11. M11 cortex/m11-tensors → cortex/m10-numpy
+12. M12 cortex/m12-autograd → cortex/m11-tensors
+13. M13 cortex/m13-pytorch-models → cortex/m12-autograd
+14. M14 cortex/m14-training → cortex/m13-pytorch-models
+15. M15 cortex/m15-optimisers → cortex/m14-training
+16. M16 cortex/m16-generalisation → cortex/m15-optimisers
+17. M17 cortex/m17-diagnostics → cortex/m16-generalisation
+18. M18 cortex/m18-architecture → cortex/m17-diagnostics
+19. M19 cortex/m19-framework → cortex/m18-architecture
+20. M20 cortex/m20-qualification → cortex/m19-framework

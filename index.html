@@ -1,0 +1,44 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Cortex · Neuron Observatory</title>
+<style>
+*{box-sizing:border-box}body{background:#090e19;color:#eaf1ff;font:16px/1.55 system-ui;margin:auto;width:min(94%,1100px);padding:20px 0}header,small,b{color:#63ede4}header{letter-spacing:3px;border-bottom:1px solid #263249;padding-bottom:16px}small{letter-spacing:2px}h1{font-size:clamp(27px,4vw,44px);margin:8px 0;letter-spacing:-1px}p{color:#bdcbe0}article,section{background:#10192a;border:1px solid #273450;border-radius:18px;padding:18px;margin:15px 0;min-width:0}main{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}svg{width:100%;background:radial-gradient(#293550 1px,transparent 1px) 0 0/16px 16px;color:#67f6ef;font:bold 19px monospace}label{display:flex;align-items:center;gap:12px}input,button,select,textarea,summary{min-height:44px;font:inherit;color:inherit}input{min-width:0;flex:1;accent-color:#64e3dc}button,input,textarea,select{background:#1b2941;border:1px solid #405477;border-radius:9px;padding:7px;margin:3px 0}summary,button{cursor:pointer}button:hover,button:focus{border-color:cyan}textarea{width:100%;font:16px monospace}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#080e18;padding:12px;border-radius:10px}mark{background:#553c20;color:#ffda86}output{color:#ffcc74}aside{padding:12px;background:#17243a;border-left:3px solid #9477ff} @media(max-width:800px){main{display:block}}
+</style>
+<header>◈ CORTEX <span style="float:right;font-size:12px">ACADEMY / 10</span></header>
+<br><small>001 &nbsp; / &nbsp; NEURON OBSERVATORY</small>
+<h1>Your first artificial neuron</h1>
+<p>A rover travels 5 seconds at 2 metres per second, starting 1 metre ahead. Multiply first for distance (5 × 2 = 10), then add the head start (10 + 1 = 11 metres).</p>
+<main><article><small>LIVE SIGNAL · BROWSER MATH</small>
+<svg viewBox="0 0 360 140" id="net" role="img" aria-label="Input times weight plus bias gives output"></svg>
+<p id="cue"></p><div id="controls"></div>
+<button id="inspect">Inspect neuron</button> <button id="reset">Reset values</button>
+<p>In y = wx + b, x is the input, w the weight and b the bias. Writing wx means multiply. The result y is the output.</p><aside id="math"></aside>
+<p>This artificial neuron follows one rule. It has no understanding or biology. You set its numbers manually. It hasn’t learned from data.</p>
+<details open><summary>How does the line change?</summary>
+<svg id="graph" viewBox="0 0 320 150" aria-label="Input horizontally, output vertically"></svg>
+<div id="slope"></div></details>
+</article>
+<section><small>PYTHON · SIMULATED STEPS</small>
+<p>Read down the page. Each name stores a number. Step through to see when each value becomes available.</p>
+<pre id="code"></pre>
+<button id="back">Back</button> <button id="next">Next</button> <button id="play">Play</button> <button id="restart">Restart</button>
+<select aria-label="Seconds per step" id="speed"><option value="3000">3 s</option><option value="1500">1.5 s</option><option value="750">0.75 s</option></select>
+<p id="why" aria-live="polite"></p>
+<aside id="memory"></aside>
+<details><summary>Execution history</summary><ol id="historyList"></ol></details>
+<details><summary>Python refresher</summary>Underscores join words in a name. Spaces around operators help people read. Blank lines group instructions. An int is a whole number. A minus sign before a number means below zero. Removing any assignment leaves a missing name when Python needs it. A function can return a value to its caller. Printing shows text and returns None, so don’t store print’s result as the answer.</details>
+</section></main>
+<section><small>INDEPENDENT PRACTICE</small><p>The local checker reads a small subset of Python. Use whole numbers, names, +, *, unary minus and parentheses. Write one assignment per line, without comments. No code leaves this device.</p>
+<p>Predict the output for input 4, weight −2 and bias 3. A negative weight reverses direction. For example 2 × −1 = −2.</p>
+<input id="guess" type="number" aria-label="Prediction"> <button id="check">Check prediction</button>
+<p id="feedback"></p>
+<p>A robot earns 3 points per goal plus 2 starting points. Repair this line for any number of goals. Parentheses force the enclosed addition to happen first.</p>
+<textarea aria-label="Robot repair" id="repair">output = goals * (3 + 2)</textarea>
+<button id="testRepair">Test repair</button><p id="result"></p>
+<p>From scratch, write five lines. Store 6 hours in input_value, 4 units per hour in weight and 7 initial units in bias. Calculate output for a battery and print it. Use the same names and multiplication before addition.</p>
+<textarea rows="6" id="answer" aria-label="Battery program" spellcheck="false"></textarea>
+<button id="testCode">Test program</button> <button id="hint">Hint</button>
+<p id="review"></p>
+<small>LOCAL PROGRESS</small><p id="levels"></p><details><summary>Evidence and level guide</summary>0 unfamiliar · 1 recognition · 2 understanding · 3 prediction · 4 application · 5 diagnosis · 6 independent implementation · 7 transfer. These guided tasks record at most application. A passing check alone cannot establish independence.<pre id="evidence"></pre></details><p id="log"></p>
+<button id="download">Export JSON</button><label>Restore<input type=file id="upload"></label>
+</section>
+<footer id="offline"></footer>
+<script src="engine.js"></script><script src="lab.js"></script></html>
